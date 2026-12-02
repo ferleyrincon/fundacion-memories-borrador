@@ -1,0 +1,10168 @@
+{
+ "version": 2,
+ "generado": "2026-11-15T01:50:43+00:00",
+ "ejemplo": false,
+ "minimo_celda": 10,
+ "esquema": {
+  "version": "Versión del formato de este archivo (2: unidades jerárquicas y serie por año).",
+  "generado": "Fecha y hora (UTC) en que se generó.",
+  "ejemplo": "true si son datos inventados de ejemplo; el visor muestra un aviso.",
+  "minimo_celda": "Mínimo de respuestas para publicar una celda unidad × año × pregunta.",
+  "encuestas": "Rondas: [{anio, nombre, niveles: [\"total\", \"municipio\"?, \"colegio\"?]}]. niveles = hasta dónde se puede desagregar ese año (p. ej. EaT II no registró el colegio).",
+  "fuente": "Opcional: {es, en, rondas: [{anio, nombre, base, n}]}.",
+  "municipios": "[{id, nombre}]",
+  "colegios": "[{id, nombre, nombre_en?, municipio, fuente_nombre?}] (municipio = id del municipio; fuente_nombre = de dónde sale el nombre del colegio).",
+  "temas": "[{id, es, en}]: grupos del filtro Pregunta.",
+  "indicadores": "Todas las preguntas sustantivas de cada año (catálogo en scripts/observatorio/catalogo_preguntas.md): [{id, tema, es, en, anios, comparable: si | con_nota | un_anio, nota_comp_es?, nota_comp_en?, fuentes: {anio: variable original}, nota_es?, nota_en?, multiple?: true si se podían marcar varias (los % no suman 100), agrupar?: {opcion: destino | null}, agrupadas?: {anio: {opcion: destino | null}} (opciones con 1-2 respuestas en todo el año, sumadas al destino o fuera del conteo), ausentes?: {anio: [opciones que ese año no estaban en el cuestionario]}, delicadas?: [opciones que con menos de 5 respuestas no se publican], sensible?: true si por colegio pide n >= 20, opciones: [{id, es, en}]}].",
+  "colegio_unico": "Si un municipio tuvo un solo colegio en un año, ese colegio no se publica ese año (solo el municipio), para que la cifra del municipio no lo delate.",
+  "celdas": "Una por unidad × año × pregunta. unidad = \"TOTAL\", id de municipio o id de colegio; nivel = total | municipio | colegio. Publicada: {unidad, nivel, anio, indicador, n, conteos}. Suprimida: {unidad, nivel, anio, indicador, suprimida: true}, sin números: n < minimo_celda o supresión complementaria (para que no se pueda despejar restando del municipio o del total). En una celda publicada, conteos[opcion] = null si esa opción tuvo 1 o 2 respuestas, o si se oculta para que una de esas no se pueda deducir (restando del n de la celda o del municipio/total). Nunca se publica un conteo de 1 o 2."
+ },
+ "fuente": {
+  "es": "Encuestas Escuela al Trabajo a estudiantes de grado 11 en Arauca: EaT I (2022, 441 estudiantes de 7 colegios de Saravena, Fortul y Arauquita), EaT II (2023, 354 estudiantes de Saravena y Arauquita; la encuesta fue anónima y no registró el colegio), EaT III (2024, 424 estudiantes de 10 colegios de Saravena; 5 son los mismos de 2022), EaT V (2026, 176 estudiantes del experimento con el ICFES; la base anónima no registra colegio ni municipio, por eso solo aparece en «Todos los municipios»). La ronda 2025 (EaT IV) no tiene base y no está en el visor.",
+  "en": "Escuela al Trabajo surveys of 11th-grade students in Arauca: EaT I (2022, 441 students from 7 schools in Saravena, Fortul and Arauquita), EaT II (2023, 354 students from Saravena and Arauquita; the survey was anonymous and did not record the school), EaT III (2024, 424 students from 10 schools in Saravena; 5 are the same as in 2022), EaT V (2026, 176 students in the ICFES experiment; the anonymised data do not record school or municipality, so it only appears under \"All municipalities\"). The 2025 round (EaT IV) has no data and is not in the viewer.",
+  "rondas": [
+   {
+    "anio": 2022,
+    "nombre": "Escuela al Trabajo I",
+    "base": "base de debriefing EaT I (fuente: experimento_estudiantes.csv (paper 02 test vocacional, base desidentificada))",
+    "n": 441
+   },
+   {
+    "anio": 2023,
+    "nombre": "Escuela al Trabajo II",
+    "base": "base de debriefing EaT II (fuente: eet2_afrontamiento.csv (paper 07 coping strategies, base desidentificada))",
+    "n": 354
+   },
+   {
+    "anio": 2024,
+    "nombre": "Escuela al Trabajo III",
+    "base": "base de debriefing EaT III (fuente: EscuelaTrabajo3.xlsx (11_ninis-jep/privado; base identificada, solo columnas cerradas))",
+    "n": 424
+   },
+   {
+    "anio": 2026,
+    "nombre": "Escuela al Trabajo V",
+    "base": "base de debriefing EaT V (fuente: experimento_participante.csv (ICFES 2026, corte 14-nov, sesiones 1-10, base anónima))",
+    "n": 176
+   }
+  ]
+ },
+ "encuestas": [
+  {
+   "anio": 2022,
+   "nombre": "Escuela al Trabajo I",
+   "niveles": [
+    "total",
+    "municipio",
+    "colegio"
+   ]
+  },
+  {
+   "anio": 2023,
+   "nombre": "Escuela al Trabajo II",
+   "niveles": [
+    "total",
+    "municipio"
+   ]
+  },
+  {
+   "anio": 2024,
+   "nombre": "Escuela al Trabajo III",
+   "niveles": [
+    "total",
+    "municipio",
+    "colegio"
+   ]
+  },
+  {
+   "anio": 2026,
+   "nombre": "Escuela al Trabajo V",
+   "niveles": [
+    "total"
+   ],
+   "tipo": "estudio_especial",
+   "nota_es": "2026 es un estudio especial (experimento con el ICFES en grado 11), con otro diseño y otra muestra: no es una ronda más de la serie y no representa a todo Arauca.",
+   "nota_en": "2026 is a special study (experiment with ICFES in 11th grade), with a different design and sample: it is not just another round of the series and does not represent all of Arauca."
+  }
+ ],
+ "municipios": [
+  {
+   "id": "M-arauquita",
+   "nombre": "Arauquita"
+  },
+  {
+   "id": "M-fortul",
+   "nombre": "Fortul"
+  },
+  {
+   "id": "M-saravena",
+   "nombre": "Saravena"
+  }
+ ],
+ "colegios": [
+  {
+   "id": "N2",
+   "nombre": "Calafitas (Saravena)",
+   "municipio": "M-saravena",
+   "dane": "",
+   "fuente_nombre": "Nombre corto de la base EaT III (2024); falta confirmar el establecimiento en el Directorio MEN",
+   "sector": "oficial"
+  },
+  {
+   "id": "N1",
+   "nombre": "IE Adventista Bethel",
+   "municipio": "M-saravena",
+   "dane": "381736001849",
+   "fuente_nombre": "Directorio MEN 2025 (datos.gov.co)",
+   "sector": "no oficial"
+  },
+  {
+   "id": "S4",
+   "nombre": "IE Antonio Nariño (Puerto Nariño)",
+   "municipio": "M-saravena",
+   "dane": "281736002221",
+   "fuente_nombre": "Directorio MEN 2025 (datos.gov.co)",
+   "sector": "oficial"
+  },
+  {
+   "id": "S3",
+   "nombre": "IE Concentración de Desarrollo Rural (CDR)",
+   "municipio": "M-saravena",
+   "dane": "181736001491",
+   "fuente_nombre": "Directorio MEN 2025 (datos.gov.co)",
+   "sector": "oficial"
+  },
+  {
+   "id": "S1",
+   "nombre": "IE José Eustasio Rivera",
+   "municipio": "M-saravena",
+   "dane": "181736001467",
+   "fuente_nombre": "Directorio MEN 2025 (datos.gov.co)",
+   "sector": "oficial"
+  },
+  {
+   "id": "S6",
+   "nombre": "IE José Odel Lizarazo «Villamaga»",
+   "municipio": "M-saravena",
+   "dane": "281736002581",
+   "fuente_nombre": "Directorio MEN 2025 (datos.gov.co)",
+   "nota_es": "Esta IE tiene otra sede con grado 11, Semilleros de Paz, que aparece aparte en la lista.",
+   "nota_en": "This school has another site with 11th grade, Semilleros de Paz, listed separately.",
+   "sector": "oficial"
+  },
+  {
+   "id": "N3",
+   "nombre": "IE La Frontera",
+   "municipio": "M-saravena",
+   "dane": "181736000312",
+   "fuente_nombre": "Directorio MEN 2025 (datos.gov.co)",
+   "sector": "oficial"
+  },
+  {
+   "id": "N4",
+   "nombre": "IE Técnico Industrial Rafael Pombo",
+   "municipio": "M-saravena",
+   "dane": "181736002315",
+   "fuente_nombre": "Directorio MEN 2025 (datos.gov.co)",
+   "sector": "oficial"
+  },
+  {
+   "id": "S5",
+   "nombre": "IE Villa Cecilia",
+   "municipio": "M-saravena",
+   "dane": "281736000759",
+   "fuente_nombre": "Directorio MEN 2025 (datos.gov.co)",
+   "sector": "oficial"
+  },
+  {
+   "id": "N5",
+   "nombre": "Sede Semilleros de Paz (IE José Odel Lizarazo «Villamaga»)",
+   "municipio": "M-saravena",
+   "dane": "281736002581",
+   "dane_sede": "181736002307",
+   "fuente_nombre": "Directorio MEN 2025 (datos.gov.co)",
+   "sede_de": "S6",
+   "nota_es": "Semilleros de Paz es una sede de la IE José Odel Lizarazo «Villamaga»; sus estudiantes se cuentan aparte de los de la sede principal (no hay estudiantes contados dos veces).",
+   "nota_en": "Semilleros de Paz is a site of IE José Odel Lizarazo \"Villamaga\"; its students are counted separately from those of the main site (no student is counted twice).",
+   "sector": "oficial"
+  }
+ ],
+ "temas": [
+  {
+   "id": "aspiraciones",
+   "es": "Aspiraciones y educación superior",
+   "en": "Aspirations and higher education"
+  },
+  {
+   "id": "orientacion",
+   "es": "Orientación y preparación",
+   "en": "Guidance and preparation"
+  },
+  {
+   "id": "barreras",
+   "es": "Barreras para seguir estudiando",
+   "en": "Barriers to further study"
+  },
+  {
+   "id": "trabajo",
+   "es": "Trabajo",
+   "en": "Work"
+  },
+  {
+   "id": "escuela",
+   "es": "Trayectoria escolar y asignaturas",
+   "en": "School path and subjects"
+  },
+  {
+   "id": "hogar",
+   "es": "Hogar y condiciones de vida",
+   "en": "Household and living conditions"
+  },
+  {
+   "id": "migracion",
+   "es": "Migración",
+   "en": "Migration"
+  },
+  {
+   "id": "seguridad",
+   "es": "Seguridad, violencia y confianza",
+   "en": "Safety, violence and trust"
+  },
+  {
+   "id": "bienestar",
+   "es": "Afrontamiento y bienestar",
+   "en": "Coping and well-being"
+  },
+  {
+   "id": "perfil",
+   "es": "Perfil del grupo",
+   "en": "Group profile"
+  }
+ ],
+ "indicadores": [
+  {
+   "id": "carrera",
+   "tema": "aspiraciones",
+   "anios": [
+    2023,
+    2026
+   ],
+   "es": "Tipo de carrera que considera necesaria para hacer lo que más le gustaría",
+   "en": "Type of programme they think they need to do what they would like most",
+   "opciones": [
+    {
+     "id": "tecnica",
+     "es": "Técnica o tecnológica",
+     "en": "Technical or technological"
+    },
+    {
+     "id": "profesional",
+     "es": "Profesional (universitaria)",
+     "en": "Professional (university)"
+    },
+    {
+     "id": "ninguna_nose",
+     "es": "Otra opción, ninguna o no sé",
+     "en": "Other option, none or not sure"
+    }
+   ],
+   "fuentes": {
+    "2023": "t_carrera",
+    "2026": "carrera_tipo"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "Misma pregunta en 2023 y 2026; las opciones de respuesta cambiaron un poco y aquí se agrupan en tres. Técnica y tecnológica van juntas porque en 2026 eran una sola opción.",
+   "nota_comp_en": "Same question in 2023 and 2026; the answer options changed slightly and are grouped into three here. Technical and technological go together because they were a single option in 2026."
+  },
+  {
+   "id": "nivel_aspira",
+   "tema": "aspiraciones",
+   "anios": [
+    2024
+   ],
+   "es": "Máximo nivel educativo al que aspira",
+   "en": "Highest level of education they aspire to",
+   "opciones": [
+    {
+     "id": "posgrado",
+     "es": "Posgrado",
+     "en": "Postgraduate"
+    },
+    {
+     "id": "profesional",
+     "es": "Profesional universitario",
+     "en": "University degree"
+    },
+    {
+     "id": "tecnica",
+     "es": "Técnica o tecnológica",
+     "en": "Technical or technological"
+    },
+    {
+     "id": "media",
+     "es": "Media o ninguna",
+     "en": "Secondary school or none"
+    },
+    {
+     "id": "nose",
+     "es": "Otra opción o no sabe",
+     "en": "Other option or does not know"
+    }
+   ],
+   "fuentes": {
+    "2024": "max_edu.aspiracion"
+   },
+   "comparable": "un_anio",
+   "nota_es": "Es otra pregunta que la del «tipo de carrera» de 2022, 2023 y 2026; por eso va aparte.",
+   "nota_en": "This is a different question from the \"type of programme\" asked in 2022, 2023 and 2026, so it is shown separately."
+  },
+  {
+   "id": "prob_educ_sup",
+   "tema": "aspiraciones",
+   "anios": [
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "es": "Probabilidad de entrar a la educación superior el próximo año",
+   "en": "Likelihood of entering higher education next year",
+   "opciones": [
+    {
+     "id": "p0_49",
+     "es": "0 a 49",
+     "en": "0 to 49"
+    },
+    {
+     "id": "p50_79",
+     "es": "50 a 79",
+     "en": "50 to 79"
+    },
+    {
+     "id": "p80_99",
+     "es": "80 a 99",
+     "en": "80 to 99"
+    },
+    {
+     "id": "p100",
+     "es": "100 (seguro)",
+     "en": "100 (certain)"
+    }
+   ],
+   "fuentes": {
+    "2022": "educsup",
+    "2023": "educ_sup",
+    "2024": "contin_edu",
+    "2026": "prob_educ_superior"
+   },
+   "comparable": "con_nota",
+   "nota_es": "Cada estudiante respondió de 0 a 100.",
+   "nota_en": "Each student answered from 0 to 100.",
+   "nota_comp_es": "Misma pregunta de 0 a 100 en 2022, 2023 y 2026. En 2024 la base trae la variable contin_edu (0 a 100), pero no tenemos el cuestionario para confirmar que la redacción sea idéntica.",
+   "nota_comp_en": "Same 0-100 question in 2022, 2023 and 2026. In 2024 the data have the variable contin_edu (0-100), but we do not have the questionnaire to confirm the wording is identical."
+  },
+  {
+   "id": "area_ocupacion_2022",
+   "tema": "aspiraciones",
+   "anios": [
+    2022
+   ],
+   "es": "Área de la ocupación que más le gustaría",
+   "en": "Field of the occupation they would like most",
+   "opciones": [
+    {
+     "id": "salud",
+     "es": "Salud",
+     "en": "Health"
+    },
+    {
+     "id": "ingenieria",
+     "es": "Ingeniería",
+     "en": "Engineering"
+    },
+    {
+     "id": "artes",
+     "es": "Artes",
+     "en": "Arts"
+    },
+    {
+     "id": "agricultura",
+     "es": "Agricultura",
+     "en": "Agriculture"
+    },
+    {
+     "id": "administracion",
+     "es": "Administración",
+     "en": "Management"
+    },
+    {
+     "id": "educacion",
+     "es": "Educación",
+     "en": "Education"
+    },
+    {
+     "id": "ciencias",
+     "es": "Ciencias naturales",
+     "en": "Natural sciences"
+    },
+    {
+     "id": "sociales",
+     "es": "Ciencias sociales",
+     "en": "Social sciences"
+    },
+    {
+     "id": "otra",
+     "es": "Otra",
+     "en": "Other"
+    }
+   ],
+   "fuentes": {
+    "2022": "area1_1_c (ocupación escrita por el estudiante, codificada por área)"
+   },
+   "comparable": "un_anio",
+   "nota_es": "El estudiante escribió la ocupación y luego se clasificó por área; no es la misma lista de 2024.",
+   "nota_en": "Students wrote the occupation, which was then classified by field; it is not the same list as in 2024.",
+   "agrupar": {
+    "salud": "otra",
+    "ingenieria": "otra",
+    "artes": "otra",
+    "agricultura": "otra",
+    "administracion": "otra",
+    "educacion": "otra",
+    "ciencias": "otra",
+    "sociales": "otra"
+   }
+  },
+  {
+   "id": "area_laboral_2024",
+   "tema": "aspiraciones",
+   "anios": [
+    2024
+   ],
+   "es": "Área en la que le gustaría trabajar",
+   "en": "Field they would like to work in",
+   "opciones": [
+    {
+     "id": "salud",
+     "es": "Salud y servicios sociales",
+     "en": "Health and social services"
+    },
+    {
+     "id": "ingenieria",
+     "es": "Ingeniería, industria y construcción",
+     "en": "Engineering, industry and construction"
+    },
+    {
+     "id": "agricultura",
+     "es": "Agricultura",
+     "en": "Agriculture"
+    },
+    {
+     "id": "administracion",
+     "es": "Comercio y administración",
+     "en": "Business and management"
+    },
+    {
+     "id": "educacion",
+     "es": "Educación",
+     "en": "Education"
+    },
+    {
+     "id": "artes",
+     "es": "Humanidades y artes",
+     "en": "Humanities and arts"
+    },
+    {
+     "id": "ciencias",
+     "es": "Ciencias",
+     "en": "Sciences"
+    },
+    {
+     "id": "derecho",
+     "es": "Derecho",
+     "en": "Law"
+    },
+    {
+     "id": "sociales",
+     "es": "Ciencias sociales y del comportamiento",
+     "en": "Social and behavioural sciences"
+    },
+    {
+     "id": "otra",
+     "es": "Periodismo, servicios u otra",
+     "en": "Journalism, services or other"
+    },
+    {
+     "id": "nose",
+     "es": "No sabe",
+     "en": "Does not know"
+    }
+   ],
+   "fuentes": {
+    "2024": "des.laboral"
+   },
+   "comparable": "un_anio",
+   "agrupar": {
+    "salud": "otra",
+    "ingenieria": "otra",
+    "agricultura": "otra",
+    "administracion": "otra",
+    "educacion": "otra",
+    "artes": "otra",
+    "ciencias": "otra",
+    "derecho": "otra",
+    "sociales": "otra"
+   }
+  },
+  {
+   "id": "escenario_estudiando_2023",
+   "tema": "aspiraciones",
+   "anios": [
+    2023
+   ],
+   "es": "Probabilidad de estar estudiando en junio de 2024",
+   "en": "Likelihood of being in education in June 2024",
+   "opciones": [
+    {
+     "id": "p0_24",
+     "es": "0 a 24",
+     "en": "0 to 24"
+    },
+    {
+     "id": "p25_49",
+     "es": "25 a 49",
+     "en": "25 to 49"
+    },
+    {
+     "id": "p50_74",
+     "es": "50 a 74",
+     "en": "50 to 74"
+    },
+    {
+     "id": "p75_100",
+     "es": "75 a 100",
+     "en": "75 to 100"
+    }
+   ],
+   "fuentes": {
+    "2023": "p_estudiando_100"
+   },
+   "comparable": "un_anio",
+   "nota_es": "Cada estudiante repartió 100 puntos entre seis situaciones posibles; solo cuentan quienes sumaron entre 90 y 110.",
+   "nota_en": "Each student split 100 points across six possible situations; only those whose total was 90-110 are counted."
+  },
+  {
+   "id": "escenario_nini_2023",
+   "tema": "aspiraciones",
+   "anios": [
+    2023
+   ],
+   "es": "Probabilidad de no estar estudiando ni trabajando en junio de 2024",
+   "en": "Likelihood of being neither in education nor working in June 2024",
+   "opciones": [
+    {
+     "id": "p0_24",
+     "es": "0 a 24",
+     "en": "0 to 24"
+    },
+    {
+     "id": "p25_100",
+     "es": "25 o más",
+     "en": "25 or more"
+    }
+   ],
+   "fuentes": {
+    "2023": "p_nini_100"
+   },
+   "comparable": "un_anio",
+   "nota_es": "Cada estudiante repartió 100 puntos entre seis situaciones posibles; solo cuentan quienes sumaron entre 90 y 110.",
+   "nota_en": "Each student split 100 points across six possible situations; only those whose total was 90-110 are counted."
+  },
+  {
+   "id": "orientacion",
+   "tema": "orientacion",
+   "anios": [
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "es": "Ha participado en alguna actividad de orientación vocacional u ocupacional",
+   "en": "Has taken part in some career guidance activity",
+   "opciones": [
+    {
+     "id": "si",
+     "es": "Sí",
+     "en": "Yes"
+    },
+    {
+     "id": "no",
+     "es": "No",
+     "en": "No"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_vocational",
+    "2023": "p_vocacional",
+    "2024": "c2",
+    "2026": "orientacion_ocupacional"
+   },
+   "comparable": "si"
+  },
+  {
+   "id": "preicfes",
+   "tema": "orientacion",
+   "anios": [
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "es": "Ha participado en preparación para el Saber 11 (pre-ICFES)",
+   "en": "Has taken part in Saber 11 test preparation (pre-ICFES)",
+   "opciones": [
+    {
+     "id": "si",
+     "es": "Sí",
+     "en": "Yes"
+    },
+    {
+     "id": "no",
+     "es": "No",
+     "en": "No"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_preicfes",
+    "2023": "p_preicfes",
+    "2024": "c3",
+    "2026": "pre_icfes"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "En 2022 se preguntó además si fue pagado y dónde; aquí se agrupa en sí o no.",
+   "nota_comp_en": "In 2022 it also asked whether it was paid and where; here it is grouped into yes or no."
+  },
+  {
+   "id": "barreras_5",
+   "tema": "barreras",
+   "anios": [
+    2023,
+    2024
+   ],
+   "es": "Barreras que califica como altas para seguir estudiando",
+   "en": "Barriers they rate as high for further study",
+   "opciones": [
+    {
+     "id": "credito",
+     "es": "Acceso a crédito",
+     "en": "Access to credit"
+    },
+    {
+     "id": "padres",
+     "es": "Que sus padres no quieran que estudie",
+     "en": "Parents not wanting them to study"
+    },
+    {
+     "id": "trabajar",
+     "es": "Necesidad de trabajar",
+     "en": "Need to work"
+    },
+    {
+     "id": "prejuicios",
+     "es": "Prejuicios de género",
+     "en": "Gender prejudice"
+    },
+    {
+     "id": "distancia",
+     "es": "Distancia a la institución",
+     "en": "Distance to the institution"
+    },
+    {
+     "id": "familia",
+     "es": "Planes familiares",
+     "en": "Family plans"
+    },
+    {
+     "id": "admision",
+     "es": "Requisitos de admisión",
+     "en": "Admission requirements"
+    }
+   ],
+   "fuentes": {
+    "2023": "b_credito ... b_admision (1-5)",
+    "2024": "b1 ... b7 (1-5)"
+   },
+   "comparable": "si",
+   "nota_es": "Alta: 4 o 5 en una escala de 1 (no afecta) a 5 (lo impide).",
+   "nota_en": "High: 4 or 5 on a scale from 1 (no effect) to 5 (prevents it).",
+   "multiple": true
+  },
+  {
+   "id": "barreras_100",
+   "tema": "barreras",
+   "anios": [
+    2022
+   ],
+   "es": "Barreras que califica como altas para seguir estudiando (escala 0-100)",
+   "en": "Barriers they rate as high for further study (0-100 scale)",
+   "opciones": [
+    {
+     "id": "credito",
+     "es": "Acceso a crédito",
+     "en": "Access to credit"
+    },
+    {
+     "id": "padres",
+     "es": "Que sus padres no quieran que estudie",
+     "en": "Parents not wanting them to study"
+    },
+    {
+     "id": "trabajar",
+     "es": "Necesidad de trabajar",
+     "en": "Need to work"
+    },
+    {
+     "id": "prejuicios",
+     "es": "Prejuicios de género",
+     "en": "Gender prejudice"
+    },
+    {
+     "id": "distancia",
+     "es": "Distancia a la institución",
+     "en": "Distance to the institution"
+    },
+    {
+     "id": "familia",
+     "es": "Planes familiares",
+     "en": "Family plans"
+    },
+    {
+     "id": "admision",
+     "es": "Requisitos de admisión",
+     "en": "Admission requirements"
+    }
+   ],
+   "fuentes": {
+    "2022": "educ_barrier1 ... educ_barrier7 (0-100)"
+   },
+   "comparable": "un_anio",
+   "nota_es": "Alta: 60 o más de 100. En 2023 y 2024 la escala fue de 1 a 5, por eso es una pregunta aparte.",
+   "nota_en": "High: 60 or more out of 100. In 2023 and 2024 the scale was 1 to 5, so it is shown separately.",
+   "multiple": true
+  },
+  {
+   "id": "trabaja_estudia",
+   "tema": "trabajo",
+   "anios": [
+    2023,
+    2024,
+    2026
+   ],
+   "es": "Ha trabajado y estudiado al mismo tiempo",
+   "en": "Has worked and studied at the same time",
+   "opciones": [
+    {
+     "id": "si",
+     "es": "Sí",
+     "en": "Yes"
+    },
+    {
+     "id": "no",
+     "es": "No",
+     "en": "No"
+    }
+   ],
+   "fuentes": {
+    "2023": "p_trabajador",
+    "2024": "c4",
+    "2026": "trabaja_estudia"
+   },
+   "comparable": "si"
+  },
+  {
+   "id": "trabajo_2022",
+   "tema": "trabajo",
+   "anios": [
+    2022
+   ],
+   "es": "¿Trabaja mientras estudia? ¿Por qué?",
+   "en": "Do they work while studying? Why?",
+   "opciones": [
+    {
+     "id": "solo_estudia",
+     "es": "No, solo estudia",
+     "en": "No, only studies"
+    },
+    {
+     "id": "gastos_propios",
+     "es": "Sí, para sus gastos",
+     "en": "Yes, for their own expenses"
+    },
+    {
+     "id": "familia",
+     "es": "Sí, para gastos de la familia",
+     "en": "Yes, for family expenses"
+    },
+    {
+     "id": "experiencia",
+     "es": "Sí, por experiencia laboral",
+     "en": "Yes, for work experience"
+    },
+    {
+     "id": "otra",
+     "es": "Sí, por otra razón",
+     "en": "Yes, for another reason"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_work"
+   },
+   "comparable": "un_anio",
+   "nota_es": "La pregunta de 2022 es distinta de la de 2023-2026 («ha trabajado y estudiado al mismo tiempo»).",
+   "nota_en": "The 2022 question differs from the 2023-2026 one (\"has worked and studied at the same time\").",
+   "agrupar": {
+    "familia": "otra",
+    "experiencia": "otra"
+   }
+  },
+  {
+   "id": "motivo_trabajo",
+   "tema": "trabajo",
+   "anios": [
+    2024,
+    2026
+   ],
+   "es": "Motivo principal para trabajar mientras estudia",
+   "en": "Main reason for working while studying",
+   "opciones": [
+    {
+     "id": "dinero",
+     "es": "Para ganar dinero",
+     "en": "To earn money"
+    },
+    {
+     "id": "familia",
+     "es": "Para ayudar a la familia",
+     "en": "To help the family"
+    },
+    {
+     "id": "estudio",
+     "es": "Para pagar sus gastos de estudio",
+     "en": "To pay for their studies"
+    },
+    {
+     "id": "experiencia",
+     "es": "Experiencia laboral",
+     "en": "Work experience"
+    },
+    {
+     "id": "otro",
+     "es": "Otro",
+     "en": "Other"
+    }
+   ],
+   "fuentes": {
+    "2024": "motivación",
+    "2026": "motivo_trabajo"
+   },
+   "comparable": "con_nota",
+   "nota_es": "Solo responden quienes trabajan.",
+   "nota_en": "Only those who work answer.",
+   "nota_comp_es": "Mismas opciones. En 2026 solo la respondió quien dijo haber trabajado; en 2024 se excluyen quienes marcaron «no trabaja» o la dejaron en blanco.",
+   "nota_comp_en": "Same options. In 2026 only those who said they had worked answered; in 2024 those who marked \"does not work\" or left it blank are excluded.",
+   "agrupar": {
+    "dinero": "otro",
+    "familia": "otro",
+    "estudio": "otro",
+    "experiencia": "otro"
+   },
+   "agrupadas": {
+    "2026": {
+     "experiencia": "otro"
+    }
+   }
+  },
+  {
+   "id": "repitio",
+   "tema": "escuela",
+   "anios": [
+    2022,
+    2023,
+    2024
+   ],
+   "es": "Ha perdido o repetido algún año escolar",
+   "en": "Has failed or repeated a school year",
+   "opciones": [
+    {
+     "id": "si",
+     "es": "Sí",
+     "en": "Yes"
+    },
+    {
+     "id": "no",
+     "es": "No",
+     "en": "No"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_lostyears",
+    "2023": "p_repetir",
+    "2024": "c1"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "En 2022 se preguntó junto con la razón; aquí se agrupa en sí o no.",
+   "nota_comp_en": "In 2022 it was asked together with the reason; here it is grouped into yes or no."
+  },
+  {
+   "id": "interrumpio_2022",
+   "tema": "escuela",
+   "anios": [
+    2022
+   ],
+   "es": "Ha dejado de estudiar alguna vez",
+   "en": "Has ever dropped out of school",
+   "opciones": [
+    {
+     "id": "si",
+     "es": "Sí",
+     "en": "Yes"
+    },
+    {
+     "id": "no",
+     "es": "No",
+     "en": "No"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_desertion"
+   },
+   "comparable": "un_anio"
+  },
+  {
+   "id": "asig_mas",
+   "tema": "escuela",
+   "anios": [
+    2023,
+    2024
+   ],
+   "es": "Asignaturas que más le gustan",
+   "en": "Subjects they like most",
+   "opciones": [
+    {
+     "id": "mate",
+     "es": "Matemáticas",
+     "en": "Mathematics"
+    },
+    {
+     "id": "espanol",
+     "es": "Lengua castellana",
+     "en": "Spanish language"
+    },
+    {
+     "id": "fisica",
+     "es": "Física",
+     "en": "Physics"
+    },
+    {
+     "id": "biologia",
+     "es": "Biología y química",
+     "en": "Biology and chemistry"
+    },
+    {
+     "id": "sociales",
+     "es": "Ciencias sociales",
+     "en": "Social sciences"
+    },
+    {
+     "id": "economia",
+     "es": "Ciencias económicas y políticas",
+     "en": "Economics and political science"
+    },
+    {
+     "id": "ingles",
+     "es": "Inglés",
+     "en": "English"
+    },
+    {
+     "id": "informatica",
+     "es": "Informática",
+     "en": "Computing"
+    },
+    {
+     "id": "artes",
+     "es": "Educación artística",
+     "en": "Arts"
+    },
+    {
+     "id": "edufisica",
+     "es": "Educación física",
+     "en": "Physical education"
+    }
+   ],
+   "fuentes": {
+    "2023": "mas_*",
+    "2024": "mas_*"
+   },
+   "comparable": "si",
+   "nota_es": "La instrucción pedía una, pero muchos marcaron varias.",
+   "nota_en": "The instructions asked for one, but many marked several.",
+   "multiple": true
+  },
+  {
+   "id": "asig_menos",
+   "tema": "escuela",
+   "anios": [
+    2023,
+    2024
+   ],
+   "es": "Asignaturas que menos le gustan",
+   "en": "Subjects they like least",
+   "opciones": [
+    {
+     "id": "mate",
+     "es": "Matemáticas",
+     "en": "Mathematics"
+    },
+    {
+     "id": "espanol",
+     "es": "Lengua castellana",
+     "en": "Spanish language"
+    },
+    {
+     "id": "fisica",
+     "es": "Física",
+     "en": "Physics"
+    },
+    {
+     "id": "biologia",
+     "es": "Biología y química",
+     "en": "Biology and chemistry"
+    },
+    {
+     "id": "sociales",
+     "es": "Ciencias sociales",
+     "en": "Social sciences"
+    },
+    {
+     "id": "economia",
+     "es": "Ciencias económicas y políticas",
+     "en": "Economics and political science"
+    },
+    {
+     "id": "ingles",
+     "es": "Inglés",
+     "en": "English"
+    },
+    {
+     "id": "informatica",
+     "es": "Informática",
+     "en": "Computing"
+    },
+    {
+     "id": "artes",
+     "es": "Educación artística",
+     "en": "Arts"
+    },
+    {
+     "id": "edufisica",
+     "es": "Educación física",
+     "en": "Physical education"
+    }
+   ],
+   "fuentes": {
+    "2023": "menos_*",
+    "2024": "menos_*"
+   },
+   "comparable": "si",
+   "nota_es": "La instrucción pedía una, pero muchos marcaron varias.",
+   "nota_en": "The instructions asked for one, but many marked several.",
+   "multiple": true
+  },
+  {
+   "id": "asig_mejor",
+   "tema": "escuela",
+   "anios": [
+    2023,
+    2024
+   ],
+   "es": "Asignaturas en las que le va mejor",
+   "en": "Subjects they do best in",
+   "opciones": [
+    {
+     "id": "mate",
+     "es": "Matemáticas",
+     "en": "Mathematics"
+    },
+    {
+     "id": "espanol",
+     "es": "Lengua castellana",
+     "en": "Spanish language"
+    },
+    {
+     "id": "fisica",
+     "es": "Física",
+     "en": "Physics"
+    },
+    {
+     "id": "biologia",
+     "es": "Biología y química",
+     "en": "Biology and chemistry"
+    },
+    {
+     "id": "sociales",
+     "es": "Ciencias sociales",
+     "en": "Social sciences"
+    },
+    {
+     "id": "economia",
+     "es": "Ciencias económicas y políticas",
+     "en": "Economics and political science"
+    },
+    {
+     "id": "ingles",
+     "es": "Inglés",
+     "en": "English"
+    },
+    {
+     "id": "informatica",
+     "es": "Informática",
+     "en": "Computing"
+    },
+    {
+     "id": "artes",
+     "es": "Educación artística",
+     "en": "Arts"
+    },
+    {
+     "id": "edufisica",
+     "es": "Educación física",
+     "en": "Physical education"
+    }
+   ],
+   "fuentes": {
+    "2023": "mejor_*",
+    "2024": "mejor_*"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "En 2024 la lista no incluía Informática.",
+   "nota_comp_en": "In 2024 the list did not include Computing.",
+   "multiple": true,
+   "ausentes": {
+    "2024": [
+     "informatica"
+    ]
+   }
+  },
+  {
+   "id": "asig_peor",
+   "tema": "escuela",
+   "anios": [
+    2023,
+    2024
+   ],
+   "es": "Asignaturas en las que le va peor",
+   "en": "Subjects they do worst in",
+   "opciones": [
+    {
+     "id": "mate",
+     "es": "Matemáticas",
+     "en": "Mathematics"
+    },
+    {
+     "id": "espanol",
+     "es": "Lengua castellana",
+     "en": "Spanish language"
+    },
+    {
+     "id": "fisica",
+     "es": "Física",
+     "en": "Physics"
+    },
+    {
+     "id": "biologia",
+     "es": "Biología y química",
+     "en": "Biology and chemistry"
+    },
+    {
+     "id": "sociales",
+     "es": "Ciencias sociales",
+     "en": "Social sciences"
+    },
+    {
+     "id": "economia",
+     "es": "Ciencias económicas y políticas",
+     "en": "Economics and political science"
+    },
+    {
+     "id": "ingles",
+     "es": "Inglés",
+     "en": "English"
+    },
+    {
+     "id": "informatica",
+     "es": "Informática",
+     "en": "Computing"
+    },
+    {
+     "id": "artes",
+     "es": "Educación artística",
+     "en": "Arts"
+    },
+    {
+     "id": "edufisica",
+     "es": "Educación física",
+     "en": "Physical education"
+    }
+   ],
+   "fuentes": {
+    "2023": "peor_*",
+    "2024": "peor_*"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "En 2024 la lista no incluía Informática.",
+   "nota_comp_en": "In 2024 the list did not include Computing.",
+   "multiple": true,
+   "ausentes": {
+    "2024": [
+     "informatica"
+    ]
+   }
+  },
+  {
+   "id": "economia",
+   "tema": "hogar",
+   "anios": [
+    2022,
+    2023,
+    2024
+   ],
+   "es": "Condiciones económicas del hogar",
+   "en": "Economic situation of the household",
+   "opciones": [
+    {
+     "id": "muy_buenas",
+     "es": "Muy buenas",
+     "en": "Very good"
+    },
+    {
+     "id": "buenas",
+     "es": "Buenas",
+     "en": "Good"
+    },
+    {
+     "id": "regulares",
+     "es": "Regulares",
+     "en": "Fair"
+    },
+    {
+     "id": "malas",
+     "es": "Malas o muy malas",
+     "en": "Bad or very bad"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_poverty",
+    "2023": "p_pobreza",
+    "2024": "economía"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "En 2024 había además «muy malas»; se agrupa con «malas».",
+   "nota_comp_en": "In 2024 there was also \"very bad\"; it is grouped with \"bad\"."
+  },
+  {
+   "id": "cuidado",
+   "tema": "hogar",
+   "anios": [
+    2022,
+    2023,
+    2024
+   ],
+   "es": "Qué tanto ayudar en casa o cuidar a otros le dificulta estudiar",
+   "en": "How much helping at home or caring for others makes studying harder",
+   "opciones": [
+    {
+     "id": "bajo",
+     "es": "Nada o poco (1-2)",
+     "en": "Not at all or a little (1-2)"
+    },
+    {
+     "id": "medio",
+     "es": "Algo (3)",
+     "en": "Somewhat (3)"
+    },
+    {
+     "id": "alto",
+     "es": "Bastante o mucho (4-5)",
+     "en": "Quite a lot or a lot (4-5)"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_care",
+    "2023": "p_cuidado",
+    "2024": "c5"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "Escala de 1 a 5 en los tres años; en 2022 la pregunta hablaba de qué tanto «influye».",
+   "nota_comp_en": "A 1-5 scale in all three years; in 2022 the question asked how much it \"influences\"."
+  },
+  {
+   "id": "internet",
+   "tema": "hogar",
+   "anios": [
+    2022,
+    2024
+   ],
+   "es": "Acceso a internet en la casa",
+   "en": "Internet access at home",
+   "opciones": [
+    {
+     "id": "no",
+     "es": "No tiene",
+     "en": "None"
+    },
+    {
+     "id": "movil",
+     "es": "Solo teléfono móvil con datos",
+     "en": "Only a mobile phone with data"
+    },
+    {
+     "id": "portatil",
+     "es": "Computador portátil con internet",
+     "en": "Laptop with internet"
+    },
+    {
+     "id": "escritorio",
+     "es": "Computador de escritorio con internet",
+     "en": "Desktop with internet"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_internet",
+    "2024": "acceso_inter"
+   },
+   "comparable": "si"
+  },
+  {
+   "id": "tiempo_internet",
+   "tema": "hogar",
+   "anios": [
+    2022,
+    2024
+   ],
+   "es": "Tiempo que navega en internet al día",
+   "en": "Time spent online per day",
+   "opciones": [
+    {
+     "id": "no",
+     "es": "No navega",
+     "en": "Does not go online"
+    },
+    {
+     "id": "m30",
+     "es": "30 minutos o menos",
+     "en": "30 minutes or less"
+    },
+    {
+     "id": "m60",
+     "es": "30 a 60 minutos",
+     "en": "30 to 60 minutes"
+    },
+    {
+     "id": "h3",
+     "es": "1 a 3 horas",
+     "en": "1 to 3 hours"
+    },
+    {
+     "id": "mas3",
+     "es": "Más de 3 horas",
+     "en": "More than 3 hours"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_tinternet",
+    "2024": "temp_inter"
+   },
+   "comparable": "si"
+  },
+  {
+   "id": "educ_madre",
+   "tema": "hogar",
+   "anios": [
+    2022,
+    2024,
+    2026
+   ],
+   "es": "Máximo nivel educativo de la madre",
+   "en": "Mother's highest level of education",
+   "opciones": [
+    {
+     "id": "primaria",
+     "es": "Ninguna o primaria",
+     "en": "None or primary"
+    },
+    {
+     "id": "secundaria",
+     "es": "Secundaria o bachillerato",
+     "en": "Secondary school"
+    },
+    {
+     "id": "superior",
+     "es": "Técnica, tecnológica o universitaria",
+     "en": "Technical, technological or university"
+    },
+    {
+     "id": "posgrado",
+     "es": "Posgrado",
+     "en": "Postgraduate"
+    },
+    {
+     "id": "nose",
+     "es": "No sabe",
+     "en": "Does not know"
+    }
+   ],
+   "fuentes": {
+    "2022": "p2_edumother",
+    "2024": "maxeduc.madre",
+    "2026": "educ_madre"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "Cada año tenía su propia lista de niveles; aquí se agrupan en cinco. En 2022 se preguntó en la encuesta de seguimiento a los mismos estudiantes (no todos la respondieron).",
+   "nota_comp_en": "Each year had its own list of levels; they are grouped into five here. In 2022 it was asked in the follow-up survey of the same students (not all answered it).",
+   "agrupar": {
+    "posgrado": "superior",
+    "nose": null
+   },
+   "agrupadas": {
+    "2026": {
+     "nose": null
+    }
+   }
+  },
+  {
+   "id": "educ_padre",
+   "tema": "hogar",
+   "anios": [
+    2022,
+    2024,
+    2026
+   ],
+   "es": "Máximo nivel educativo del padre",
+   "en": "Father's highest level of education",
+   "opciones": [
+    {
+     "id": "primaria",
+     "es": "Ninguna o primaria",
+     "en": "None or primary"
+    },
+    {
+     "id": "secundaria",
+     "es": "Secundaria o bachillerato",
+     "en": "Secondary school"
+    },
+    {
+     "id": "superior",
+     "es": "Técnica, tecnológica o universitaria",
+     "en": "Technical, technological or university"
+    },
+    {
+     "id": "posgrado",
+     "es": "Posgrado",
+     "en": "Postgraduate"
+    },
+    {
+     "id": "nose",
+     "es": "No sabe",
+     "en": "Does not know"
+    }
+   ],
+   "fuentes": {
+    "2022": "p2_edufather",
+    "2024": "maxedu.padre",
+    "2026": "educ_padre"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "Cada año tenía su propia lista de niveles; aquí se agrupan en cinco. En 2022 se preguntó en la encuesta de seguimiento a los mismos estudiantes (no todos la respondieron).",
+   "nota_comp_en": "Each year had its own list of levels; they are grouped into five here. In 2022 it was asked in the follow-up survey of the same students (not all answered it).",
+   "agrupar": {
+    "posgrado": "superior",
+    "nose": null
+   },
+   "agrupadas": {
+    "2026": {
+     "posgrado": "superior"
+    }
+   }
+  },
+  {
+   "id": "estrato",
+   "tema": "hogar",
+   "anios": [
+    2022,
+    2026
+   ],
+   "es": "Estrato de la vivienda (según los recibos)",
+   "en": "Housing stratum (from utility bills)",
+   "opciones": [
+    {
+     "id": "e1",
+     "es": "Estrato 1",
+     "en": "Stratum 1"
+    },
+    {
+     "id": "e2",
+     "es": "Estrato 2",
+     "en": "Stratum 2"
+    },
+    {
+     "id": "e3",
+     "es": "Estrato 3 o más",
+     "en": "Stratum 3 or higher"
+    },
+    {
+     "id": "no_estrat",
+     "es": "No estratificado",
+     "en": "Not stratified"
+    }
+   ],
+   "fuentes": {
+    "2022": "p2_stratum",
+    "2026": "estrato"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "En 2022 no había la opción «no estratificado» y quien no sabía lo dejó en blanco. En 2022 se preguntó en la encuesta de seguimiento a los mismos estudiantes (no todos la respondieron).",
+   "nota_comp_en": "In 2022 there was no \"not stratified\" option and those who did not know left it blank. In 2022 it was asked in the follow-up survey of the same students (not all answered it)."
+  },
+  {
+   "id": "salud_2022",
+   "tema": "hogar",
+   "anios": [
+    2022
+   ],
+   "es": "Régimen de salud",
+   "en": "Health insurance scheme",
+   "opciones": [
+    {
+     "id": "subsidiado",
+     "es": "Subsidiado",
+     "en": "Subsidised"
+    },
+    {
+     "id": "contributivo",
+     "es": "Contributivo",
+     "en": "Contributory"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_health"
+   },
+   "comparable": "un_anio"
+  },
+  {
+   "id": "choques",
+   "tema": "hogar",
+   "anios": [
+    2022,
+    2023,
+    2024
+   ],
+   "es": "Problemas que vivió el hogar en el último año",
+   "en": "Problems the household went through in the past year",
+   "opciones": [
+    {
+     "id": "economia",
+     "es": "Problemas económicos (pérdida del empleo, quiebra)",
+     "en": "Economic problems (job loss, bankruptcy)"
+    },
+    {
+     "id": "enfermedad",
+     "es": "Enfermedad o accidente grave",
+     "en": "Serious illness or accident"
+    },
+    {
+     "id": "muerte",
+     "es": "Muerte de alguien del hogar",
+     "en": "Death of a household member"
+    },
+    {
+     "id": "cosechas",
+     "es": "Pérdida de cosechas o animales",
+     "en": "Loss of crops or animals"
+    },
+    {
+     "id": "desastres",
+     "es": "Desastres naturales",
+     "en": "Natural disasters"
+    },
+    {
+     "id": "separacion",
+     "es": "Separación de los padres o cónyuges",
+     "en": "Separation of parents or spouses"
+    },
+    {
+     "id": "atracos",
+     "es": "Atracos, extorsión o riñas",
+     "en": "Robbery, extortion or fights"
+    },
+    {
+     "id": "vivienda",
+     "es": "Pérdida de la vivienda o de tierras",
+     "en": "Loss of home or land"
+    }
+   ],
+   "fuentes": {
+    "2022": "p2_shocks",
+    "2023": "c_*",
+    "2024": "p_*"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "Misma lista de nueve problemas. En 2022 (encuesta de seguimiento) y en 2023 se preguntó por lo ocurrido en 2022; en 2024, por el año anterior.",
+   "nota_comp_en": "Same list of nine problems. In 2022 (follow-up survey) and 2023 it asked about 2022; in 2024, about the previous year.",
+   "multiple": true,
+   "sensible": true,
+   "delicadas": [
+    "muerte",
+    "atracos",
+    "vivienda",
+    "separacion"
+   ]
+  },
+  {
+   "id": "escalera_ingreso_2026",
+   "tema": "hogar",
+   "anios": [
+    2026
+   ],
+   "es": "Dónde ubica a su familia en una escalera de ingresos de 1 a 10",
+   "en": "Where they place their family on an income ladder from 1 to 10",
+   "opciones": [
+    {
+     "id": "bajo",
+     "es": "1 a 4",
+     "en": "1 to 4"
+    },
+    {
+     "id": "medio",
+     "es": "5 o 6",
+     "en": "5 or 6"
+    },
+    {
+     "id": "alto",
+     "es": "7 a 10",
+     "en": "7 to 10"
+    }
+   ],
+   "fuentes": {
+    "2026": "escalera_ingreso"
+   },
+   "comparable": "un_anio"
+  },
+  {
+   "id": "siempre_municipio_2024",
+   "tema": "hogar",
+   "anios": [
+    2024
+   ],
+   "es": "Ha vivido siempre en el mismo municipio",
+   "en": "Has always lived in the same municipality",
+   "opciones": [
+    {
+     "id": "si",
+     "es": "Sí",
+     "en": "Yes"
+    },
+    {
+     "id": "no",
+     "es": "No",
+     "en": "No"
+    }
+   ],
+   "fuentes": {
+    "2024": "permanencia"
+   },
+   "comparable": "un_anio"
+  },
+  {
+   "id": "migrar",
+   "tema": "migracion",
+   "anios": [
+    2022,
+    2023
+   ],
+   "es": "¿Piensa irse a vivir a otro municipio? ¿Por qué?",
+   "en": "Do they plan to move to another municipality? Why?",
+   "opciones": [
+    {
+     "id": "no",
+     "es": "No",
+     "en": "No"
+    },
+    {
+     "id": "educacion",
+     "es": "Sí, para estudiar",
+     "en": "Yes, to study"
+    },
+    {
+     "id": "trabajo",
+     "es": "Sí, por trabajo",
+     "en": "Yes, for work"
+    },
+    {
+     "id": "seguridad",
+     "es": "Sí, por seguridad",
+     "en": "Yes, for safety"
+    },
+    {
+     "id": "otra",
+     "es": "Sí, por salud u otra razón",
+     "en": "Yes, for health or another reason"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_migration",
+    "2023": "migrar"
+   },
+   "comparable": "si",
+   "agrupar": {
+    "seguridad": "otra",
+    "trabajo": "otra"
+   },
+   "delicadas": [
+    "seguridad"
+   ],
+   "agrupadas": {
+    "2022": {
+     "seguridad": "otra"
+    }
+   }
+  },
+  {
+   "id": "violencia_familia_2022",
+   "tema": "seguridad",
+   "anios": [
+    2022
+   ],
+   "es": "Qué tan justificable es usar la violencia para cuidar a la familia",
+   "en": "How justifiable it is to use violence to protect the family",
+   "opciones": [
+    {
+     "id": "bajo",
+     "es": "Nada o poco (1-2)",
+     "en": "Not at all or a little (1-2)"
+    },
+    {
+     "id": "medio",
+     "es": "Algo (3)",
+     "en": "Somewhat (3)"
+    },
+    {
+     "id": "alto",
+     "es": "Bastante o mucho (4-5)",
+     "en": "Quite a lot or a lot (4-5)"
+    }
+   ],
+   "fuentes": {
+    "2022": "p2_domesticviolence"
+   },
+   "comparable": "un_anio",
+   "nota_es": "En 2022 se preguntó en la encuesta de seguimiento a los mismos estudiantes (no todos la respondieron).",
+   "nota_en": "In 2022 it was asked in the follow-up survey of the same students (not all answered it).",
+   "sensible": true,
+   "delicadas": [
+    "alto"
+   ]
+  },
+  {
+   "id": "acuerdo_acciones_2022",
+   "tema": "seguridad",
+   "anios": [
+    2022
+   ],
+   "es": "Acciones con las que está de acuerdo",
+   "en": "Actions they agree with",
+   "opciones": [
+    {
+     "id": "matoneo",
+     "es": "Acosar o hacer matoneo a compañeros",
+     "en": "Harassing or bullying classmates"
+    },
+    {
+     "id": "violencia_hijos",
+     "es": "Usar violencia física para que los hijos saquen mejores notas",
+     "en": "Using physical violence so children get better grades"
+    },
+    {
+     "id": "hijas",
+     "es": "No apoyar a las hijas para que estudien después del colegio",
+     "en": "Not supporting daughters to study after school"
+    },
+    {
+     "id": "denuncia",
+     "es": "No denunciar cuando se es víctima o testigo de un delito",
+     "en": "Not reporting a crime as a victim or witness"
+    },
+    {
+     "id": "sisben",
+     "es": "Alterar los puntajes del SISBEN para recibir subsidios",
+     "en": "Altering SISBEN scores to get subsidies"
+    },
+    {
+     "id": "pensiones",
+     "es": "No contribuir a pensiones aunque se trabaje",
+     "en": "Not paying into a pension while working"
+    }
+   ],
+   "fuentes": {
+    "2022": "p2_bullying, p2_violence, p2_daugthers, p2_complaint, p2_sisben, p2_pensions"
+   },
+   "comparable": "un_anio",
+   "nota_es": "De acuerdo: 4 o 5 en una escala de 1 (completamente en desacuerdo) a 5 (completamente de acuerdo). En 2022 se preguntó en la encuesta de seguimiento a los mismos estudiantes (no todos la respondieron).",
+   "nota_en": "Agree: 4 or 5 on a scale from 1 (completely disagree) to 5 (completely agree). In 2022 it was asked in the follow-up survey of the same students (not all answered it).",
+   "multiple": true,
+   "sensible": true,
+   "delicadas": [
+    "matoneo",
+    "violencia_hijos",
+    "hijas",
+    "denuncia"
+   ]
+  },
+  {
+   "id": "confianza_instituciones_2022",
+   "tema": "seguridad",
+   "anios": [
+    2022
+   ],
+   "es": "Instituciones del municipio en las que confía",
+   "en": "Local institutions they trust",
+   "opciones": [
+    {
+     "id": "hospital",
+     "es": "Hospital o puesto de salud",
+     "en": "Hospital or health post"
+    },
+    {
+     "id": "icbf",
+     "es": "ICBF",
+     "en": "ICBF (family welfare)"
+    },
+    {
+     "id": "jac",
+     "es": "Junta de Acción Comunal",
+     "en": "Community action board"
+    },
+    {
+     "id": "servicios",
+     "es": "Empresas de servicios públicos",
+     "en": "Utility companies"
+    },
+    {
+     "id": "jueces",
+     "es": "Jueces municipales",
+     "en": "Local judges"
+    },
+    {
+     "id": "organizaciones",
+     "es": "Organizaciones sociales",
+     "en": "Social organisations"
+    },
+    {
+     "id": "alcaldia",
+     "es": "Alcaldía",
+     "en": "Mayor's office"
+    },
+    {
+     "id": "concejo",
+     "es": "Concejo municipal",
+     "en": "Municipal council"
+    }
+   ],
+   "fuentes": {
+    "2022": "p2_t_*"
+   },
+   "comparable": "un_anio",
+   "nota_es": "Confía: 4 o 5 en una escala de 1 (absoluta desconfianza) a 5 (absoluta confianza). En 2022 se preguntó en la encuesta de seguimiento a los mismos estudiantes (no todos la respondieron).",
+   "nota_en": "Trusts: 4 or 5 on a scale from 1 (complete distrust) to 5 (complete trust). In 2022 it was asked in the follow-up survey of the same students (not all answered it).",
+   "multiple": true
+  },
+  {
+   "id": "confianza_justicia_2026",
+   "tema": "seguridad",
+   "anios": [
+    2026
+   ],
+   "es": "Si fuera víctima de un robo, cuánto confiaría en que la justicia castigue al culpable",
+   "en": "If they were robbed, how much they would trust the justice system to punish the culprit",
+   "opciones": [
+    {
+     "id": "mucho",
+     "es": "Mucho",
+     "en": "A lot"
+    },
+    {
+     "id": "algo",
+     "es": "Algo",
+     "en": "Somewhat"
+    },
+    {
+     "id": "poco",
+     "es": "Poco",
+     "en": "A little"
+    },
+    {
+     "id": "nada",
+     "es": "Nada",
+     "en": "Not at all"
+    }
+   ],
+   "fuentes": {
+    "2026": "confianza_justicia"
+   },
+   "comparable": "un_anio"
+  },
+  {
+   "id": "confianza_gente_2026",
+   "tema": "seguridad",
+   "anios": [
+    2026
+   ],
+   "es": "Se puede confiar en la mayoría de la gente (0 = hay que tener mucho cuidado, 10 = se puede confiar)",
+   "en": "Most people can be trusted (0 = you must be very careful, 10 = people can be trusted)",
+   "opciones": [
+    {
+     "id": "bajo",
+     "es": "0 a 3",
+     "en": "0 to 3"
+    },
+    {
+     "id": "medio",
+     "es": "4 a 6",
+     "en": "4 to 6"
+    },
+    {
+     "id": "alto",
+     "es": "7 a 10",
+     "en": "7 to 10"
+    }
+   ],
+   "fuentes": {
+    "2026": "confianza"
+   },
+   "comparable": "un_anio"
+  },
+  {
+   "id": "afrontamiento_2023",
+   "tema": "bienestar",
+   "anios": [
+    2023
+   ],
+   "es": "Formas de enfrentar los problemas que usa con frecuencia",
+   "en": "Ways of coping with problems they use often",
+   "opciones": [
+    {
+     "id": "sp",
+     "es": "Buscar soluciones y hacer un plan",
+     "en": "Looking for solutions and making a plan"
+    },
+    {
+     "id": "rp",
+     "es": "Ver el lado positivo",
+     "en": "Looking on the bright side"
+    },
+    {
+     "id": "esp",
+     "es": "Esperar a que se resuelva",
+     "en": "Waiting for it to sort itself out"
+    },
+    {
+     "id": "bas",
+     "es": "Buscar apoyo en otras personas",
+     "en": "Seeking support from others"
+    },
+    {
+     "id": "rel",
+     "es": "Religión",
+     "en": "Religion"
+    },
+    {
+     "id": "aut",
+     "es": "Resolverlo por su cuenta",
+     "en": "Sorting it out on their own"
+    },
+    {
+     "id": "ec",
+     "es": "Distraerse para no pensar en el problema",
+     "en": "Distracting themselves"
+    },
+    {
+     "id": "ee",
+     "es": "Guardarse lo que siente",
+     "en": "Keeping their feelings to themselves"
+    },
+    {
+     "id": "eda",
+     "es": "Sentir que no puede con la situación",
+     "en": "Feeling unable to cope"
+    },
+    {
+     "id": "neg",
+     "es": "Negar el problema",
+     "en": "Denying the problem"
+    },
+    {
+     "id": "ra",
+     "es": "Reaccionar con agresividad",
+     "en": "Reacting aggressively"
+    },
+    {
+     "id": "bap",
+     "es": "Buscar ayuda profesional",
+     "en": "Seeking professional help"
+    }
+   ],
+   "fuentes": {
+    "2023": "eec_* (EEC-M, 12 subescalas)"
+   },
+   "comparable": "un_anio",
+   "nota_es": "Escala de Estrategias de Coping (EEC-M), de 1 (nunca) a 6 (siempre). «Con frecuencia»: promedio de 4 o más en la subescala.",
+   "nota_en": "Coping Strategies Scale (EEC-M), from 1 (never) to 6 (always). \"Often\": subscale average of 4 or more.",
+   "multiple": true,
+   "sensible": true,
+   "delicadas": [
+    "ra",
+    "neg",
+    "eda"
+   ]
+  },
+  {
+   "id": "empatia_2026",
+   "tema": "bienestar",
+   "anios": [
+    2026
+   ],
+   "es": "Rasgos de empatía que lo describen bien",
+   "en": "Empathy traits that describe them well",
+   "opciones": [
+    {
+     "id": "pt",
+     "es": "Ponerse en el lugar del otro",
+     "en": "Taking the other person's perspective"
+    },
+    {
+     "id": "ec",
+     "es": "Preocuparse por los demás",
+     "en": "Concern for others"
+    },
+    {
+     "id": "fs",
+     "es": "Identificarse con personajes (fantasía)",
+     "en": "Identifying with characters (fantasy)"
+    },
+    {
+     "id": "pd",
+     "es": "Angustiarse ante situaciones difíciles",
+     "en": "Distress in difficult situations"
+    }
+   ],
+   "fuentes": {
+    "2026": "iri_pt, iri_ec, iri_fs, iri_pd (IRI)"
+   },
+   "comparable": "un_anio",
+   "nota_es": "Índice de Reactividad Interpersonal (IRI), de 1 a 5. «Lo describe bien»: promedio de 4 o más en la subescala.",
+   "nota_en": "Interpersonal Reactivity Index (IRI), from 1 to 5. \"Describes them well\": subscale average of 4 or more.",
+   "multiple": true
+  },
+  {
+   "id": "cantril_hoy_2026",
+   "tema": "bienestar",
+   "anios": [
+    2026
+   ],
+   "es": "En qué escalón de su vida se siente hoy (1 = la peor vida posible, 10 = la mejor)",
+   "en": "Which step of their life ladder they feel on today (1 = worst possible life, 10 = best)",
+   "opciones": [
+    {
+     "id": "bajo",
+     "es": "1 a 4",
+     "en": "1 to 4"
+    },
+    {
+     "id": "medio",
+     "es": "5 o 6",
+     "en": "5 or 6"
+    },
+    {
+     "id": "alto",
+     "es": "7 a 10",
+     "en": "7 to 10"
+    }
+   ],
+   "fuentes": {
+    "2026": "cantril_hoy"
+   },
+   "comparable": "un_anio"
+  },
+  {
+   "id": "cantril_5_2026",
+   "tema": "bienestar",
+   "anios": [
+    2026
+   ],
+   "es": "En qué escalón cree que estará en cinco años",
+   "en": "Which step they think they will be on in five years",
+   "opciones": [
+    {
+     "id": "bajo",
+     "es": "1 a 4",
+     "en": "1 to 4"
+    },
+    {
+     "id": "medio",
+     "es": "5 o 6",
+     "en": "5 or 6"
+    },
+    {
+     "id": "alto",
+     "es": "7 a 10",
+     "en": "7 to 10"
+    }
+   ],
+   "fuentes": {
+    "2026": "cantril_5anios"
+   },
+   "comparable": "un_anio"
+  },
+  {
+   "id": "autoeval_mate_2026",
+   "tema": "bienestar",
+   "anios": [
+    2026
+   ],
+   "es": "«Soy bueno(a) en matemáticas» (0 = no me describe, 10 = me describe perfectamente)",
+   "en": "\"I am good at mathematics\" (0 = does not describe me, 10 = describes me perfectly)",
+   "opciones": [
+    {
+     "id": "bajo",
+     "es": "0 a 3",
+     "en": "0 to 3"
+    },
+    {
+     "id": "medio",
+     "es": "4 a 6",
+     "en": "4 to 6"
+    },
+    {
+     "id": "alto",
+     "es": "7 a 10",
+     "en": "7 to 10"
+    }
+   ],
+   "fuentes": {
+    "2026": "autoeval_mat"
+   },
+   "comparable": "un_anio"
+  },
+  {
+   "id": "riesgo_2022",
+   "tema": "bienestar",
+   "anios": [
+    2022
+   ],
+   "es": "Disposición a tomar riesgos (escala 1-5)",
+   "en": "Willingness to take risks (1-5 scale)",
+   "opciones": [
+    {
+     "id": "bajo",
+     "es": "Poco o nada dispuesto (1-2)",
+     "en": "Not or barely willing (1-2)"
+    },
+    {
+     "id": "medio",
+     "es": "Indeciso (3)",
+     "en": "Undecided (3)"
+    },
+    {
+     "id": "alto",
+     "es": "Dispuesto (4-5)",
+     "en": "Willing (4-5)"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_risk"
+   },
+   "comparable": "un_anio",
+   "nota_es": "En 2026 se preguntó con una escala de 0 a 10: es otra pregunta.",
+   "nota_en": "In 2026 it was asked on a 0-10 scale: a different question."
+  },
+  {
+   "id": "riesgo_2026",
+   "tema": "bienestar",
+   "anios": [
+    2026
+   ],
+   "es": "Disposición a tomar riesgos (escala 0-10)",
+   "en": "Willingness to take risks (0-10 scale)",
+   "opciones": [
+    {
+     "id": "bajo",
+     "es": "0 a 3",
+     "en": "0 to 3"
+    },
+    {
+     "id": "medio",
+     "es": "4 a 6",
+     "en": "4 to 6"
+    },
+    {
+     "id": "alto",
+     "es": "7 a 10",
+     "en": "7 to 10"
+    }
+   ],
+   "fuentes": {
+    "2026": "riesgo"
+   },
+   "comparable": "un_anio",
+   "nota_es": "En 2022 se preguntó con una escala de 1 a 5: es otra pregunta.",
+   "nota_en": "In 2022 it was asked on a 1-5 scale: a different question."
+  },
+  {
+   "id": "paciencia_2026",
+   "tema": "bienestar",
+   "anios": [
+    2026
+   ],
+   "es": "Disposición a renunciar a algo hoy para obtener más en el futuro",
+   "en": "Willingness to give up something today to get more in the future",
+   "opciones": [
+    {
+     "id": "bajo",
+     "es": "Poco o nada dispuesto (1-2)",
+     "en": "Not or barely willing (1-2)"
+    },
+    {
+     "id": "medio",
+     "es": "Indeciso (3)",
+     "en": "Undecided (3)"
+    },
+    {
+     "id": "alto",
+     "es": "Dispuesto (4-5)",
+     "en": "Willing (4-5)"
+    }
+   ],
+   "fuentes": {
+    "2026": "paciencia"
+   },
+   "comparable": "un_anio"
+  },
+  {
+   "id": "sexo",
+   "tema": "perfil",
+   "anios": [
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "es": "Sexo o género",
+   "en": "Sex or gender",
+   "opciones": [
+    {
+     "id": "mujer",
+     "es": "Mujer",
+     "en": "Female"
+    },
+    {
+     "id": "hombre",
+     "es": "Hombre",
+     "en": "Male"
+    },
+    {
+     "id": "otro",
+     "es": "Otro",
+     "en": "Other"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_sex",
+    "2023": "genero",
+    "2024": "genero",
+    "2026": "sexo"
+   },
+   "comparable": "con_nota",
+   "nota_comp_es": "2022 y 2026 preguntaron el sexo; 2023 y 2024, el género con el que se identifica.",
+   "nota_comp_en": "2022 and 2026 asked for sex; 2023 and 2024, the gender they identify with.",
+   "agrupar": {
+    "otro": null
+   },
+   "delicadas": [
+    "otro"
+   ],
+   "agrupadas": {
+    "2023": {
+     "otro": null
+    },
+    "2024": {
+     "otro": null
+    },
+    "2026": {
+     "otro": null
+    }
+   }
+  },
+  {
+   "id": "edad",
+   "tema": "perfil",
+   "anios": [
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "es": "Edad",
+   "en": "Age",
+   "opciones": [
+    {
+     "id": "e15",
+     "es": "15 años o menos",
+     "en": "15 or younger"
+    },
+    {
+     "id": "e16",
+     "es": "16",
+     "en": "16"
+    },
+    {
+     "id": "e17",
+     "es": "17",
+     "en": "17"
+    },
+    {
+     "id": "e18",
+     "es": "18",
+     "en": "18"
+    },
+    {
+     "id": "e19",
+     "es": "19 o más",
+     "en": "19 or older"
+    }
+   ],
+   "fuentes": {
+    "2022": "p_age",
+    "2023": "p_edad",
+    "2024": "edad",
+    "2026": "edad"
+   },
+   "comparable": "si"
+  }
+ ],
+ "celdas": [
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "acuerdo_acciones_2022",
+   "n": 375,
+   "conteos": {
+    "matoneo": 5,
+    "violencia_hijos": 8,
+    "hijas": 20,
+    "denuncia": 17,
+    "sisben": 35,
+    "pensiones": 21
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "acuerdo_acciones_2022",
+   "n": 48,
+   "conteos": {
+    "matoneo": 0,
+    "violencia_hijos": null,
+    "hijas": null,
+    "denuncia": null,
+    "sisben": 11,
+    "pensiones": 3
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "acuerdo_acciones_2022",
+   "n": 111,
+   "conteos": {
+    "matoneo": null,
+    "violencia_hijos": null,
+    "hijas": null,
+    "denuncia": null,
+    "sisben": 4,
+    "pensiones": 6
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "acuerdo_acciones_2022",
+   "n": 216,
+   "conteos": {
+    "matoneo": null,
+    "violencia_hijos": null,
+    "hijas": 10,
+    "denuncia": 10,
+    "sisben": 20,
+    "pensiones": 12
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "acuerdo_acciones_2022",
+   "n": 61,
+   "conteos": {
+    "matoneo": 0,
+    "violencia_hijos": null,
+    "hijas": null,
+    "denuncia": null,
+    "sisben": 8,
+    "pensiones": 5
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "acuerdo_acciones_2022",
+   "n": 77,
+   "conteos": {
+    "matoneo": null,
+    "violencia_hijos": null,
+    "hijas": 6,
+    "denuncia": null,
+    "sisben": 7,
+    "pensiones": 4
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "acuerdo_acciones_2022",
+   "n": 45,
+   "conteos": {
+    "matoneo": 0,
+    "violencia_hijos": 0,
+    "hijas": 0,
+    "denuncia": null,
+    "sisben": 3,
+    "pensiones": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "acuerdo_acciones_2022",
+   "suprimida": true
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "acuerdo_acciones_2022",
+   "suprimida": true
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "area_ocupacion_2022",
+   "n": 441,
+   "conteos": {
+    "salud": 105,
+    "ingenieria": 89,
+    "artes": 40,
+    "agricultura": 37,
+    "administracion": 25,
+    "educacion": 19,
+    "ciencias": null,
+    "sociales": 110,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "area_ocupacion_2022",
+   "n": 50,
+   "conteos": {
+    "salud": 9,
+    "ingenieria": 15,
+    "artes": null,
+    "agricultura": 3,
+    "administracion": null,
+    "educacion": null,
+    "ciencias": 0,
+    "sociales": 10,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "area_ocupacion_2022",
+   "n": 128,
+   "conteos": {
+    "salud": 33,
+    "ingenieria": 28,
+    "artes": null,
+    "agricultura": 11,
+    "administracion": null,
+    "educacion": 11,
+    "ciencias": 0,
+    "sociales": 28,
+    "otra": 5
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "area_ocupacion_2022",
+   "n": 263,
+   "conteos": {
+    "salud": 63,
+    "ingenieria": 46,
+    "artes": 28,
+    "agricultura": 23,
+    "administracion": 16,
+    "educacion": null,
+    "ciencias": null,
+    "sociales": 72,
+    "otra": 5
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "area_ocupacion_2022",
+   "n": 90,
+   "conteos": {
+    "salud": 32,
+    "ingenieria": 9,
+    "artes": 6,
+    "agricultura": null,
+    "administracion": 7,
+    "educacion": 5,
+    "ciencias": null,
+    "sociales": 25,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "area_ocupacion_2022",
+   "n": 83,
+   "conteos": {
+    "salud": 9,
+    "ingenieria": 19,
+    "artes": 12,
+    "agricultura": 10,
+    "administracion": 4,
+    "educacion": null,
+    "ciencias": null,
+    "sociales": 24,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "area_ocupacion_2022",
+   "n": 52,
+   "conteos": {
+    "salud": 12,
+    "ingenieria": 9,
+    "artes": 6,
+    "agricultura": 3,
+    "administracion": null,
+    "educacion": null,
+    "ciencias": null,
+    "sociales": 16,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "area_ocupacion_2022",
+   "n": 17,
+   "conteos": {
+    "salud": 5,
+    "ingenieria": 4,
+    "artes": null,
+    "agricultura": null,
+    "administracion": null,
+    "educacion": 0,
+    "ciencias": 0,
+    "sociales": 4,
+    "otra": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "area_ocupacion_2022",
+   "n": 21,
+   "conteos": {
+    "salud": 5,
+    "ingenieria": 5,
+    "artes": null,
+    "agricultura": 4,
+    "administracion": null,
+    "educacion": 0,
+    "ciencias": 0,
+    "sociales": 3,
+    "otra": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "barreras_100",
+   "n": 441,
+   "conteos": {
+    "credito": 109,
+    "padres": 86,
+    "trabajar": 101,
+    "prejuicios": 59,
+    "distancia": 95,
+    "familia": 73,
+    "admision": 105
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "barreras_100",
+   "n": 50,
+   "conteos": {
+    "credito": 17,
+    "padres": 11,
+    "trabajar": 15,
+    "prejuicios": 6,
+    "distancia": 16,
+    "familia": 7,
+    "admision": 10
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "barreras_100",
+   "n": 128,
+   "conteos": {
+    "credito": 30,
+    "padres": 25,
+    "trabajar": 26,
+    "prejuicios": 21,
+    "distancia": 30,
+    "familia": 21,
+    "admision": 36
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "barreras_100",
+   "n": 263,
+   "conteos": {
+    "credito": 62,
+    "padres": 50,
+    "trabajar": 60,
+    "prejuicios": 32,
+    "distancia": 49,
+    "familia": 45,
+    "admision": 59
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "barreras_100",
+   "n": 90,
+   "conteos": {
+    "credito": 22,
+    "padres": 23,
+    "trabajar": 20,
+    "prejuicios": 10,
+    "distancia": 18,
+    "familia": 18,
+    "admision": 17
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "barreras_100",
+   "n": 83,
+   "conteos": {
+    "credito": 19,
+    "padres": 10,
+    "trabajar": 24,
+    "prejuicios": 13,
+    "distancia": 16,
+    "familia": 16,
+    "admision": 18
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "barreras_100",
+   "n": 52,
+   "conteos": {
+    "credito": 12,
+    "padres": 12,
+    "trabajar": 7,
+    "prejuicios": 6,
+    "distancia": 9,
+    "familia": 7,
+    "admision": 12
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "barreras_100",
+   "n": 17,
+   "conteos": {
+    "credito": 4,
+    "padres": null,
+    "trabajar": 4,
+    "prejuicios": null,
+    "distancia": null,
+    "familia": null,
+    "admision": 7
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "barreras_100",
+   "n": 21,
+   "conteos": {
+    "credito": 5,
+    "padres": null,
+    "trabajar": 5,
+    "prejuicios": null,
+    "distancia": null,
+    "familia": null,
+    "admision": 5
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "choques",
+   "n": 375,
+   "conteos": {
+    "economia": 132,
+    "enfermedad": 107,
+    "muerte": 60,
+    "cosechas": 71,
+    "desastres": 57,
+    "separacion": 25,
+    "atracos": 16,
+    "vivienda": 10
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "choques",
+   "n": 48,
+   "conteos": {
+    "economia": 19,
+    "enfermedad": 17,
+    "muerte": 6,
+    "cosechas": 10,
+    "desastres": 8,
+    "separacion": null,
+    "atracos": null,
+    "vivienda": null
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "choques",
+   "n": 111,
+   "conteos": {
+    "economia": 39,
+    "enfermedad": 31,
+    "muerte": 19,
+    "cosechas": 28,
+    "desastres": 22,
+    "separacion": null,
+    "atracos": null,
+    "vivienda": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "choques",
+   "n": 216,
+   "conteos": {
+    "economia": 74,
+    "enfermedad": 59,
+    "muerte": 35,
+    "cosechas": 33,
+    "desastres": 27,
+    "separacion": 18,
+    "atracos": 10,
+    "vivienda": 6
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "choques",
+   "n": 61,
+   "conteos": {
+    "economia": 28,
+    "enfermedad": 13,
+    "muerte": 12,
+    "cosechas": 8,
+    "desastres": 8,
+    "separacion": 6,
+    "atracos": null,
+    "vivienda": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "choques",
+   "n": 77,
+   "conteos": {
+    "economia": 26,
+    "enfermedad": 21,
+    "muerte": 12,
+    "cosechas": 9,
+    "desastres": 8,
+    "separacion": 5,
+    "atracos": null,
+    "vivienda": null
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "choques",
+   "n": 45,
+   "conteos": {
+    "economia": 6,
+    "enfermedad": 8,
+    "muerte": 5,
+    "cosechas": 9,
+    "desastres": 5,
+    "separacion": null,
+    "atracos": 0,
+    "vivienda": 0
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "choques",
+   "suprimida": true
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "choques",
+   "suprimida": true
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "confianza_instituciones_2022",
+   "n": 375,
+   "conteos": {
+    "hospital": 161,
+    "icbf": 149,
+    "jac": 64,
+    "servicios": 59,
+    "jueces": 42,
+    "organizaciones": 47,
+    "alcaldia": 36,
+    "concejo": 29
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "confianza_instituciones_2022",
+   "n": 48,
+   "conteos": {
+    "hospital": 22,
+    "icbf": 21,
+    "jac": 12,
+    "servicios": 12,
+    "jueces": 6,
+    "organizaciones": 8,
+    "alcaldia": 8,
+    "concejo": 6
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "confianza_instituciones_2022",
+   "n": 111,
+   "conteos": {
+    "hospital": 41,
+    "icbf": 52,
+    "jac": 17,
+    "servicios": 16,
+    "jueces": 19,
+    "organizaciones": 16,
+    "alcaldia": 15,
+    "concejo": 13
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "confianza_instituciones_2022",
+   "n": 216,
+   "conteos": {
+    "hospital": 98,
+    "icbf": 76,
+    "jac": 35,
+    "servicios": 31,
+    "jueces": 17,
+    "organizaciones": 23,
+    "alcaldia": 13,
+    "concejo": 10
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "confianza_instituciones_2022",
+   "n": 61,
+   "conteos": {
+    "hospital": 34,
+    "icbf": 28,
+    "jac": 10,
+    "servicios": 14,
+    "jueces": 3,
+    "organizaciones": 9,
+    "alcaldia": 5,
+    "concejo": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "confianza_instituciones_2022",
+   "n": 77,
+   "conteos": {
+    "hospital": 28,
+    "icbf": 23,
+    "jac": 12,
+    "servicios": 9,
+    "jueces": 5,
+    "organizaciones": 7,
+    "alcaldia": null,
+    "concejo": 3
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "confianza_instituciones_2022",
+   "n": 45,
+   "conteos": {
+    "hospital": 21,
+    "icbf": 15,
+    "jac": 9,
+    "servicios": null,
+    "jueces": 5,
+    "organizaciones": null,
+    "alcaldia": 3,
+    "concejo": 3
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "confianza_instituciones_2022",
+   "n": 16,
+   "conteos": {
+    "hospital": 7,
+    "icbf": 4,
+    "jac": null,
+    "servicios": 0,
+    "jueces": null,
+    "organizaciones": null,
+    "alcaldia": null,
+    "concejo": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "confianza_instituciones_2022",
+   "n": 17,
+   "conteos": {
+    "hospital": 8,
+    "icbf": 6,
+    "jac": null,
+    "servicios": null,
+    "jueces": null,
+    "organizaciones": null,
+    "alcaldia": null,
+    "concejo": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "cuidado",
+   "n": 441,
+   "conteos": {
+    "bajo": 307,
+    "medio": 86,
+    "alto": 48
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "cuidado",
+   "n": 50,
+   "conteos": {
+    "bajo": 36,
+    "medio": 11,
+    "alto": 3
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "cuidado",
+   "n": 128,
+   "conteos": {
+    "bajo": 84,
+    "medio": 29,
+    "alto": 15
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "cuidado",
+   "n": 263,
+   "conteos": {
+    "bajo": 187,
+    "medio": 46,
+    "alto": 30
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "cuidado",
+   "n": 90,
+   "conteos": {
+    "bajo": 59,
+    "medio": 18,
+    "alto": 13
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "cuidado",
+   "n": 83,
+   "conteos": {
+    "bajo": 58,
+    "medio": 16,
+    "alto": 9
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "cuidado",
+   "n": 52,
+   "conteos": {
+    "bajo": 40,
+    "medio": 8,
+    "alto": 4
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "cuidado",
+   "n": 17,
+   "conteos": {
+    "bajo": 12,
+    "medio": null,
+    "alto": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "cuidado",
+   "n": 21,
+   "conteos": {
+    "bajo": 18,
+    "medio": null,
+    "alto": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "economia",
+   "n": 441,
+   "conteos": {
+    "muy_buenas": 16,
+    "buenas": 172,
+    "regulares": 227,
+    "malas": 26
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "economia",
+   "n": 50,
+   "conteos": {
+    "muy_buenas": 0,
+    "buenas": 16,
+    "regulares": 28,
+    "malas": 6
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "economia",
+   "n": 128,
+   "conteos": {
+    "muy_buenas": 4,
+    "buenas": 66,
+    "regulares": 48,
+    "malas": 10
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "economia",
+   "n": 263,
+   "conteos": {
+    "muy_buenas": 12,
+    "buenas": 90,
+    "regulares": 151,
+    "malas": 10
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "economia",
+   "n": 90,
+   "conteos": {
+    "muy_buenas": null,
+    "buenas": 27,
+    "regulares": 58,
+    "malas": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "economia",
+   "n": 83,
+   "conteos": {
+    "muy_buenas": 5,
+    "buenas": 26,
+    "regulares": 45,
+    "malas": 7
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "economia",
+   "n": 52,
+   "conteos": {
+    "muy_buenas": null,
+    "buenas": null,
+    "regulares": 26,
+    "malas": 0
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "economia",
+   "n": 17,
+   "conteos": {
+    "muy_buenas": 0,
+    "buenas": null,
+    "regulares": null,
+    "malas": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "economia",
+   "n": 21,
+   "conteos": {
+    "muy_buenas": 0,
+    "buenas": null,
+    "regulares": null,
+    "malas": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "edad",
+   "n": 441,
+   "conteos": {
+    "e15": 20,
+    "e16": 187,
+    "e17": 128,
+    "e18": 79,
+    "e19": 27
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "edad",
+   "n": 50,
+   "conteos": {
+    "e15": null,
+    "e16": 17,
+    "e17": 18,
+    "e18": 8,
+    "e19": null
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "edad",
+   "n": 128,
+   "conteos": {
+    "e15": null,
+    "e16": 66,
+    "e17": 38,
+    "e18": 13,
+    "e19": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "edad",
+   "n": 263,
+   "conteos": {
+    "e15": 10,
+    "e16": 104,
+    "e17": 72,
+    "e18": 58,
+    "e19": 19
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "edad",
+   "n": 90,
+   "conteos": {
+    "e15": 4,
+    "e16": 40,
+    "e17": 22,
+    "e18": 20,
+    "e19": 4
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "edad",
+   "n": 83,
+   "conteos": {
+    "e15": null,
+    "e16": 20,
+    "e17": 30,
+    "e18": 24,
+    "e19": null
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "edad",
+   "n": 52,
+   "conteos": {
+    "e15": 0,
+    "e16": 30,
+    "e17": 12,
+    "e18": 7,
+    "e19": 3
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "edad",
+   "n": 17,
+   "conteos": {
+    "e15": null,
+    "e16": 4,
+    "e17": 4,
+    "e18": null,
+    "e19": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "edad",
+   "n": 21,
+   "conteos": {
+    "e15": null,
+    "e16": 10,
+    "e17": 4,
+    "e18": null,
+    "e19": 3
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "educ_madre",
+   "n": 376,
+   "conteos": {
+    "primaria": 141,
+    "secundaria": 134,
+    "superior": 64,
+    "posgrado": 26,
+    "nose": 11
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "educ_madre",
+   "n": 47,
+   "conteos": {
+    "primaria": 18,
+    "secundaria": 11,
+    "superior": 11,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "educ_madre",
+   "n": 113,
+   "conteos": {
+    "primaria": 37,
+    "secundaria": 41,
+    "superior": 23,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "educ_madre",
+   "n": 216,
+   "conteos": {
+    "primaria": 86,
+    "secundaria": 82,
+    "superior": 30,
+    "posgrado": 13,
+    "nose": 5
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "educ_madre",
+   "n": 61,
+   "conteos": {
+    "primaria": 21,
+    "secundaria": 20,
+    "superior": 14,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "educ_madre",
+   "n": 77,
+   "conteos": {
+    "primaria": 36,
+    "secundaria": 27,
+    "superior": 10,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "educ_madre",
+   "n": 45,
+   "conteos": {
+    "primaria": 10,
+    "secundaria": 23,
+    "superior": null,
+    "posgrado": 6,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "educ_madre",
+   "n": 16,
+   "conteos": {
+    "primaria": null,
+    "secundaria": null,
+    "superior": 0,
+    "posgrado": 0,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "educ_madre",
+   "n": 17,
+   "conteos": {
+    "primaria": null,
+    "secundaria": null,
+    "superior": null,
+    "posgrado": null,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "educ_padre",
+   "n": 373,
+   "conteos": {
+    "primaria": 193,
+    "secundaria": 84,
+    "superior": 33,
+    "posgrado": 17,
+    "nose": 46
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "educ_padre",
+   "n": 48,
+   "conteos": {
+    "primaria": 27,
+    "secundaria": 11,
+    "superior": null,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "educ_padre",
+   "n": 112,
+   "conteos": {
+    "primaria": 60,
+    "secundaria": 22,
+    "superior": null,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "educ_padre",
+   "n": 213,
+   "conteos": {
+    "primaria": 106,
+    "secundaria": 51,
+    "superior": 19,
+    "posgrado": 10,
+    "nose": 27
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "educ_padre",
+   "n": 60,
+   "conteos": {
+    "primaria": 27,
+    "secundaria": 13,
+    "superior": null,
+    "posgrado": null,
+    "nose": 7
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "educ_padre",
+   "n": 76,
+   "conteos": {
+    "primaria": 35,
+    "secundaria": 21,
+    "superior": null,
+    "posgrado": 0,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "educ_padre",
+   "n": 44,
+   "conteos": {
+    "primaria": 22,
+    "secundaria": 10,
+    "superior": 8,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "educ_padre",
+   "n": 16,
+   "conteos": {
+    "primaria": 10,
+    "secundaria": null,
+    "superior": 0,
+    "posgrado": 0,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "educ_padre",
+   "n": 17,
+   "conteos": {
+    "primaria": 12,
+    "secundaria": null,
+    "superior": null,
+    "posgrado": 0,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "estrato",
+   "n": 291,
+   "conteos": {
+    "e1": 226,
+    "e2": 57,
+    "e3": 8,
+    "no_estrat": 0
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "estrato",
+   "n": 43,
+   "conteos": {
+    "e1": 38,
+    "e2": null,
+    "e3": null,
+    "no_estrat": 0
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "estrato",
+   "n": 64,
+   "conteos": {
+    "e1": 52,
+    "e2": null,
+    "e3": null,
+    "no_estrat": 0
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "estrato",
+   "n": 184,
+   "conteos": {
+    "e1": 136,
+    "e2": 44,
+    "e3": 4,
+    "no_estrat": 0
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "estrato",
+   "n": 53,
+   "conteos": {
+    "e1": 37,
+    "e2": null,
+    "e3": null,
+    "no_estrat": 0
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "estrato",
+   "n": 72,
+   "conteos": {
+    "e1": 53,
+    "e2": null,
+    "e3": null,
+    "no_estrat": 0
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "estrato",
+   "n": 35,
+   "conteos": {
+    "e1": 26,
+    "e2": null,
+    "e3": null,
+    "no_estrat": 0
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "estrato",
+   "n": 13,
+   "conteos": {
+    "e1": null,
+    "e2": null,
+    "e3": 0,
+    "no_estrat": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "estrato",
+   "n": 11,
+   "conteos": {
+    "e1": null,
+    "e2": null,
+    "e3": 0,
+    "no_estrat": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "internet",
+   "n": 441,
+   "conteos": {
+    "no": 84,
+    "movil": 207,
+    "portatil": 106,
+    "escritorio": 44
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "internet",
+   "n": 50,
+   "conteos": {
+    "no": null,
+    "movil": 26,
+    "portatil": 13,
+    "escritorio": null
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "internet",
+   "n": 128,
+   "conteos": {
+    "no": null,
+    "movil": 52,
+    "portatil": 37,
+    "escritorio": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "internet",
+   "n": 263,
+   "conteos": {
+    "no": 52,
+    "movil": 129,
+    "portatil": 56,
+    "escritorio": 26
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "internet",
+   "n": 90,
+   "conteos": {
+    "no": null,
+    "movil": 41,
+    "portatil": 23,
+    "escritorio": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "internet",
+   "n": 83,
+   "conteos": {
+    "no": 19,
+    "movil": 44,
+    "portatil": 11,
+    "escritorio": 9
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "internet",
+   "n": 52,
+   "conteos": {
+    "no": 5,
+    "movil": 22,
+    "portatil": 17,
+    "escritorio": 8
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "internet",
+   "n": 17,
+   "conteos": {
+    "no": null,
+    "movil": 10,
+    "portatil": null,
+    "escritorio": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "internet",
+   "n": 21,
+   "conteos": {
+    "no": null,
+    "movil": 12,
+    "portatil": null,
+    "escritorio": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "interrumpio_2022",
+   "n": 441,
+   "conteos": {
+    "si": 53,
+    "no": 388
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "interrumpio_2022",
+   "n": 50,
+   "conteos": {
+    "si": 6,
+    "no": 44
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "interrumpio_2022",
+   "n": 128,
+   "conteos": {
+    "si": 10,
+    "no": 118
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "interrumpio_2022",
+   "n": 263,
+   "conteos": {
+    "si": 37,
+    "no": 226
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "interrumpio_2022",
+   "n": 90,
+   "conteos": {
+    "si": 10,
+    "no": 80
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "interrumpio_2022",
+   "n": 83,
+   "conteos": {
+    "si": 19,
+    "no": 64
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "interrumpio_2022",
+   "n": 52,
+   "conteos": {
+    "si": null,
+    "no": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "interrumpio_2022",
+   "n": 17,
+   "conteos": {
+    "si": null,
+    "no": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "interrumpio_2022",
+   "n": 21,
+   "conteos": {
+    "si": null,
+    "no": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "migrar",
+   "n": 441,
+   "conteos": {
+    "no": 108,
+    "educacion": 255,
+    "trabajo": 36,
+    "seguridad": 0,
+    "otra": 42
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "migrar",
+   "n": 50,
+   "conteos": {
+    "no": 14,
+    "educacion": 27,
+    "trabajo": null,
+    "seguridad": 0,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "migrar",
+   "n": 128,
+   "conteos": {
+    "no": 29,
+    "educacion": 76,
+    "trabajo": null,
+    "seguridad": 0,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "migrar",
+   "n": 263,
+   "conteos": {
+    "no": 65,
+    "educacion": 152,
+    "trabajo": 24,
+    "seguridad": 0,
+    "otra": 22
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "migrar",
+   "n": 90,
+   "conteos": {
+    "no": 16,
+    "educacion": 58,
+    "trabajo": 6,
+    "seguridad": 0,
+    "otra": 10
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "migrar",
+   "n": 83,
+   "conteos": {
+    "no": 28,
+    "educacion": 40,
+    "trabajo": 10,
+    "seguridad": 0,
+    "otra": 5
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "migrar",
+   "n": 52,
+   "conteos": {
+    "no": 12,
+    "educacion": 34,
+    "trabajo": null,
+    "seguridad": 0,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "migrar",
+   "n": 17,
+   "conteos": {
+    "no": null,
+    "educacion": 7,
+    "trabajo": null,
+    "seguridad": 0,
+    "otra": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "migrar",
+   "n": 21,
+   "conteos": {
+    "no": null,
+    "educacion": 13,
+    "trabajo": null,
+    "seguridad": 0,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "orientacion",
+   "n": 441,
+   "conteos": {
+    "si": 225,
+    "no": 216
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "orientacion",
+   "n": 50,
+   "conteos": {
+    "si": 16,
+    "no": 34
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "orientacion",
+   "n": 128,
+   "conteos": {
+    "si": 80,
+    "no": 48
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "orientacion",
+   "n": 263,
+   "conteos": {
+    "si": 129,
+    "no": 134
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "orientacion",
+   "n": 90,
+   "conteos": {
+    "si": 58,
+    "no": 32
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "orientacion",
+   "n": 83,
+   "conteos": {
+    "si": 41,
+    "no": 42
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "orientacion",
+   "n": 52,
+   "conteos": {
+    "si": 16,
+    "no": 36
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "orientacion",
+   "n": 17,
+   "conteos": {
+    "si": 5,
+    "no": 12
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "orientacion",
+   "n": 21,
+   "conteos": {
+    "si": 9,
+    "no": 12
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "preicfes",
+   "n": 441,
+   "conteos": {
+    "si": 308,
+    "no": 133
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "preicfes",
+   "n": 50,
+   "conteos": {
+    "si": 39,
+    "no": 11
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "preicfes",
+   "n": 128,
+   "conteos": {
+    "si": 85,
+    "no": 43
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "preicfes",
+   "n": 263,
+   "conteos": {
+    "si": 184,
+    "no": 79
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "preicfes",
+   "n": 90,
+   "conteos": {
+    "si": 67,
+    "no": 23
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "preicfes",
+   "n": 83,
+   "conteos": {
+    "si": 57,
+    "no": 26
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "preicfes",
+   "n": 52,
+   "conteos": {
+    "si": 36,
+    "no": 16
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "preicfes",
+   "n": 17,
+   "conteos": {
+    "si": 9,
+    "no": 8
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "preicfes",
+   "n": 21,
+   "conteos": {
+    "si": 15,
+    "no": 6
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "prob_educ_sup",
+   "n": 441,
+   "conteos": {
+    "p0_49": 33,
+    "p50_79": 166,
+    "p80_99": 152,
+    "p100": 90
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "prob_educ_sup",
+   "n": 50,
+   "conteos": {
+    "p0_49": null,
+    "p50_79": 17,
+    "p80_99": 20,
+    "p100": null
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "prob_educ_sup",
+   "n": 128,
+   "conteos": {
+    "p0_49": null,
+    "p50_79": 51,
+    "p80_99": 41,
+    "p100": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "prob_educ_sup",
+   "n": 263,
+   "conteos": {
+    "p0_49": 21,
+    "p50_79": 98,
+    "p80_99": 91,
+    "p100": 53
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "prob_educ_sup",
+   "n": 90,
+   "conteos": {
+    "p0_49": null,
+    "p50_79": 36,
+    "p80_99": 32,
+    "p100": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "prob_educ_sup",
+   "n": 83,
+   "conteos": {
+    "p0_49": 13,
+    "p50_79": 28,
+    "p80_99": 24,
+    "p100": 18
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "prob_educ_sup",
+   "n": 52,
+   "conteos": {
+    "p0_49": 0,
+    "p50_79": 16,
+    "p80_99": 23,
+    "p100": 13
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "prob_educ_sup",
+   "n": 17,
+   "conteos": {
+    "p0_49": null,
+    "p50_79": 10,
+    "p80_99": null,
+    "p100": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "prob_educ_sup",
+   "n": 21,
+   "conteos": {
+    "p0_49": null,
+    "p50_79": 8,
+    "p80_99": null,
+    "p100": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "repitio",
+   "n": 441,
+   "conteos": {
+    "si": 162,
+    "no": 279
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "repitio",
+   "n": 50,
+   "conteos": {
+    "si": 24,
+    "no": 26
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "repitio",
+   "n": 128,
+   "conteos": {
+    "si": 33,
+    "no": 95
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "repitio",
+   "n": 263,
+   "conteos": {
+    "si": 105,
+    "no": 158
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "repitio",
+   "n": 90,
+   "conteos": {
+    "si": 38,
+    "no": 52
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "repitio",
+   "n": 83,
+   "conteos": {
+    "si": 39,
+    "no": 44
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "repitio",
+   "n": 52,
+   "conteos": {
+    "si": 17,
+    "no": 35
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "repitio",
+   "n": 17,
+   "conteos": {
+    "si": 5,
+    "no": 12
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "repitio",
+   "n": 21,
+   "conteos": {
+    "si": 6,
+    "no": 15
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "riesgo_2022",
+   "n": 441,
+   "conteos": {
+    "bajo": 36,
+    "medio": 170,
+    "alto": 235
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "riesgo_2022",
+   "n": 50,
+   "conteos": {
+    "bajo": 4,
+    "medio": 20,
+    "alto": 26
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "riesgo_2022",
+   "n": 128,
+   "conteos": {
+    "bajo": 11,
+    "medio": 47,
+    "alto": 70
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "riesgo_2022",
+   "n": 263,
+   "conteos": {
+    "bajo": 21,
+    "medio": 103,
+    "alto": 139
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "riesgo_2022",
+   "n": 90,
+   "conteos": {
+    "bajo": 7,
+    "medio": 36,
+    "alto": 47
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "riesgo_2022",
+   "n": 83,
+   "conteos": {
+    "bajo": 7,
+    "medio": 31,
+    "alto": 45
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "riesgo_2022",
+   "n": 52,
+   "conteos": {
+    "bajo": null,
+    "medio": null,
+    "alto": 32
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "riesgo_2022",
+   "n": 17,
+   "conteos": {
+    "bajo": null,
+    "medio": null,
+    "alto": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "riesgo_2022",
+   "n": 21,
+   "conteos": {
+    "bajo": null,
+    "medio": 10,
+    "alto": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "salud_2022",
+   "n": 441,
+   "conteos": {
+    "subsidiado": 374,
+    "contributivo": 67
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "salud_2022",
+   "n": 50,
+   "conteos": {
+    "subsidiado": 43,
+    "contributivo": 7
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "salud_2022",
+   "n": 128,
+   "conteos": {
+    "subsidiado": 106,
+    "contributivo": 22
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "salud_2022",
+   "n": 263,
+   "conteos": {
+    "subsidiado": 225,
+    "contributivo": 38
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "salud_2022",
+   "n": 90,
+   "conteos": {
+    "subsidiado": 74,
+    "contributivo": 16
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "salud_2022",
+   "n": 83,
+   "conteos": {
+    "subsidiado": 75,
+    "contributivo": 8
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "salud_2022",
+   "n": 52,
+   "conteos": {
+    "subsidiado": 42,
+    "contributivo": 10
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "salud_2022",
+   "n": 17,
+   "conteos": {
+    "subsidiado": null,
+    "contributivo": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "salud_2022",
+   "n": 21,
+   "conteos": {
+    "subsidiado": null,
+    "contributivo": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "sexo",
+   "n": 440,
+   "conteos": {
+    "mujer": 271,
+    "hombre": 169,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "sexo",
+   "n": 50,
+   "conteos": {
+    "mujer": 29,
+    "hombre": 21,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "sexo",
+   "n": 127,
+   "conteos": {
+    "mujer": 82,
+    "hombre": 45,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "sexo",
+   "n": 263,
+   "conteos": {
+    "mujer": 160,
+    "hombre": 103,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "sexo",
+   "n": 90,
+   "conteos": {
+    "mujer": 64,
+    "hombre": 26,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "sexo",
+   "n": 83,
+   "conteos": {
+    "mujer": 39,
+    "hombre": 44,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "sexo",
+   "n": 52,
+   "conteos": {
+    "mujer": 37,
+    "hombre": 15,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "sexo",
+   "n": 17,
+   "conteos": {
+    "mujer": 10,
+    "hombre": 7,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "sexo",
+   "n": 21,
+   "conteos": {
+    "mujer": 10,
+    "hombre": 11,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "tiempo_internet",
+   "n": 441,
+   "conteos": {
+    "no": 17,
+    "m30": 75,
+    "m60": 122,
+    "h3": 149,
+    "mas3": 78
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "tiempo_internet",
+   "n": 50,
+   "conteos": {
+    "no": 3,
+    "m30": 11,
+    "m60": 9,
+    "h3": 19,
+    "mas3": 8
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "tiempo_internet",
+   "n": 128,
+   "conteos": {
+    "no": 8,
+    "m30": 17,
+    "m60": 36,
+    "h3": 45,
+    "mas3": 22
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "tiempo_internet",
+   "n": 263,
+   "conteos": {
+    "no": 6,
+    "m30": 47,
+    "m60": 77,
+    "h3": 85,
+    "mas3": 48
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "tiempo_internet",
+   "n": 90,
+   "conteos": {
+    "no": null,
+    "m30": 20,
+    "m60": 30,
+    "h3": 24,
+    "mas3": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "tiempo_internet",
+   "n": 83,
+   "conteos": {
+    "no": 0,
+    "m30": 13,
+    "m60": 23,
+    "h3": 30,
+    "mas3": 17
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "tiempo_internet",
+   "n": 52,
+   "conteos": {
+    "no": 0,
+    "m30": 8,
+    "m60": 13,
+    "h3": 20,
+    "mas3": 11
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "tiempo_internet",
+   "n": 17,
+   "conteos": {
+    "no": null,
+    "m30": null,
+    "m60": 4,
+    "h3": 5,
+    "mas3": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "tiempo_internet",
+   "n": 21,
+   "conteos": {
+    "no": null,
+    "m30": null,
+    "m60": 7,
+    "h3": 6,
+    "mas3": 5
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "trabajo_2022",
+   "n": 441,
+   "conteos": {
+    "solo_estudia": 236,
+    "gastos_propios": 135,
+    "familia": 22,
+    "experiencia": 17,
+    "otra": 31
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "trabajo_2022",
+   "n": 50,
+   "conteos": {
+    "solo_estudia": 37,
+    "gastos_propios": 9,
+    "familia": null,
+    "experiencia": 0,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "trabajo_2022",
+   "n": 128,
+   "conteos": {
+    "solo_estudia": 70,
+    "gastos_propios": 33,
+    "familia": null,
+    "experiencia": null,
+    "otra": 15
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "trabajo_2022",
+   "n": 263,
+   "conteos": {
+    "solo_estudia": 129,
+    "gastos_propios": 93,
+    "familia": 16,
+    "experiencia": null,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "trabajo_2022",
+   "n": 90,
+   "conteos": {
+    "solo_estudia": 50,
+    "gastos_propios": 24,
+    "familia": null,
+    "experiencia": 7,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "trabajo_2022",
+   "n": 83,
+   "conteos": {
+    "solo_estudia": 28,
+    "gastos_propios": 41,
+    "familia": 8,
+    "experiencia": null,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "trabajo_2022",
+   "n": 52,
+   "conteos": {
+    "solo_estudia": 32,
+    "gastos_propios": 14,
+    "familia": null,
+    "experiencia": null,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "trabajo_2022",
+   "n": 17,
+   "conteos": {
+    "solo_estudia": 9,
+    "gastos_propios": null,
+    "familia": null,
+    "experiencia": 0,
+    "otra": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "trabajo_2022",
+   "n": 21,
+   "conteos": {
+    "solo_estudia": 10,
+    "gastos_propios": null,
+    "familia": null,
+    "experiencia": 0,
+    "otra": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2022,
+   "indicador": "violencia_familia_2022",
+   "n": 373,
+   "conteos": {
+    "bajo": 237,
+    "medio": 92,
+    "alto": 44
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "violencia_familia_2022",
+   "n": 48,
+   "conteos": {
+    "bajo": 28,
+    "medio": null,
+    "alto": null
+   }
+  },
+  {
+   "unidad": "M-fortul",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "violencia_familia_2022",
+   "n": 111,
+   "conteos": {
+    "bajo": 75,
+    "medio": null,
+    "alto": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2022,
+   "indicador": "violencia_familia_2022",
+   "n": 214,
+   "conteos": {
+    "bajo": 134,
+    "medio": 55,
+    "alto": 25
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "violencia_familia_2022",
+   "n": 60,
+   "conteos": {
+    "bajo": 39,
+    "medio": 13,
+    "alto": 8
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "violencia_familia_2022",
+   "n": 77,
+   "conteos": {
+    "bajo": 54,
+    "medio": 17,
+    "alto": 6
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "violencia_familia_2022",
+   "n": 45,
+   "conteos": {
+    "bajo": 27,
+    "medio": null,
+    "alto": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "violencia_familia_2022",
+   "suprimida": true
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2022,
+   "indicador": "violencia_familia_2022",
+   "suprimida": true
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "afrontamiento_2023",
+   "n": 344,
+   "conteos": {
+    "sp": 98,
+    "rp": 100,
+    "esp": 43,
+    "bas": 48,
+    "rel": 107,
+    "aut": 159,
+    "ec": 131,
+    "ee": 158,
+    "eda": 90,
+    "neg": 88,
+    "ra": 42,
+    "bap": 15
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "afrontamiento_2023",
+   "n": 47,
+   "conteos": {
+    "sp": 12,
+    "rp": 12,
+    "esp": 4,
+    "bas": 10,
+    "rel": 19,
+    "aut": 20,
+    "ec": 20,
+    "ee": 23,
+    "eda": 7,
+    "neg": 8,
+    "ra": 8,
+    "bap": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "afrontamiento_2023",
+   "n": 297,
+   "conteos": {
+    "sp": 86,
+    "rp": 88,
+    "esp": 39,
+    "bas": 38,
+    "rel": 88,
+    "aut": 139,
+    "ec": 111,
+    "ee": 135,
+    "eda": 83,
+    "neg": 80,
+    "ra": 34,
+    "bap": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "asig_mas",
+   "n": 303,
+   "conteos": {
+    "mate": 82,
+    "espanol": 96,
+    "fisica": 59,
+    "biologia": 67,
+    "sociales": 57,
+    "economia": 43,
+    "ingles": 65,
+    "informatica": 87,
+    "artes": 132,
+    "edufisica": 146
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "asig_mas",
+   "n": 41,
+   "conteos": {
+    "mate": 7,
+    "espanol": 12,
+    "fisica": 4,
+    "biologia": 11,
+    "sociales": 3,
+    "economia": null,
+    "ingles": 9,
+    "informatica": 10,
+    "artes": 19,
+    "edufisica": 22
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "asig_mas",
+   "n": 262,
+   "conteos": {
+    "mate": 75,
+    "espanol": 84,
+    "fisica": 55,
+    "biologia": 56,
+    "sociales": 54,
+    "economia": null,
+    "ingles": 56,
+    "informatica": 77,
+    "artes": 113,
+    "edufisica": 124
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "asig_mejor",
+   "n": 317,
+   "conteos": {
+    "mate": 104,
+    "espanol": 123,
+    "fisica": 86,
+    "biologia": 80,
+    "sociales": 120,
+    "economia": 87,
+    "ingles": 102,
+    "informatica": 125,
+    "artes": 127,
+    "edufisica": 117
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "asig_mejor",
+   "n": 46,
+   "conteos": {
+    "mate": 14,
+    "espanol": 13,
+    "fisica": 6,
+    "biologia": 15,
+    "sociales": 11,
+    "economia": 11,
+    "ingles": 11,
+    "informatica": 20,
+    "artes": 22,
+    "edufisica": 15
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "asig_mejor",
+   "n": 271,
+   "conteos": {
+    "mate": 90,
+    "espanol": 110,
+    "fisica": 80,
+    "biologia": 65,
+    "sociales": 109,
+    "economia": 76,
+    "ingles": 91,
+    "informatica": 105,
+    "artes": 105,
+    "edufisica": 102
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "asig_menos",
+   "n": 323,
+   "conteos": {
+    "mate": 76,
+    "espanol": 81,
+    "fisica": 124,
+    "biologia": 95,
+    "sociales": 127,
+    "economia": 141,
+    "ingles": 94,
+    "informatica": 83,
+    "artes": 50,
+    "edufisica": 55
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "asig_menos",
+   "n": 45,
+   "conteos": {
+    "mate": 11,
+    "espanol": 15,
+    "fisica": 24,
+    "biologia": 9,
+    "sociales": 23,
+    "economia": 22,
+    "ingles": 12,
+    "informatica": 11,
+    "artes": 5,
+    "edufisica": 8
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "asig_menos",
+   "n": 278,
+   "conteos": {
+    "mate": 65,
+    "espanol": 66,
+    "fisica": 100,
+    "biologia": 86,
+    "sociales": 104,
+    "economia": 119,
+    "ingles": 82,
+    "informatica": 72,
+    "artes": 45,
+    "edufisica": 47
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "asig_peor",
+   "n": 249,
+   "conteos": {
+    "mate": 92,
+    "espanol": 15,
+    "fisica": 55,
+    "biologia": 95,
+    "sociales": 28,
+    "economia": 39,
+    "ingles": 74,
+    "informatica": 26,
+    "artes": 17,
+    "edufisica": 15
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "asig_peor",
+   "n": 36,
+   "conteos": {
+    "mate": 15,
+    "espanol": 9,
+    "fisica": 11,
+    "biologia": 14,
+    "sociales": 7,
+    "economia": 10,
+    "ingles": 13,
+    "informatica": 3,
+    "artes": 0,
+    "edufisica": 3
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "asig_peor",
+   "n": 213,
+   "conteos": {
+    "mate": 77,
+    "espanol": 6,
+    "fisica": 44,
+    "biologia": 81,
+    "sociales": 21,
+    "economia": 29,
+    "ingles": 61,
+    "informatica": 23,
+    "artes": 17,
+    "edufisica": 12
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "barreras_5",
+   "n": 343,
+   "conteos": {
+    "credito": 55,
+    "padres": 87,
+    "trabajar": 67,
+    "prejuicios": 36,
+    "distancia": 76,
+    "familia": 80,
+    "admision": 100
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "barreras_5",
+   "n": 47,
+   "conteos": {
+    "credito": 5,
+    "padres": 15,
+    "trabajar": 10,
+    "prejuicios": 3,
+    "distancia": 8,
+    "familia": 10,
+    "admision": 13
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "barreras_5",
+   "n": 296,
+   "conteos": {
+    "credito": 50,
+    "padres": 72,
+    "trabajar": 57,
+    "prejuicios": 33,
+    "distancia": 68,
+    "familia": 70,
+    "admision": 87
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "carrera",
+   "n": 335,
+   "conteos": {
+    "tecnica": 45,
+    "profesional": 264,
+    "ninguna_nose": 26
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "carrera",
+   "n": 47,
+   "conteos": {
+    "tecnica": 5,
+    "profesional": 38,
+    "ninguna_nose": 4
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "carrera",
+   "n": 288,
+   "conteos": {
+    "tecnica": 40,
+    "profesional": 226,
+    "ninguna_nose": 22
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "choques",
+   "n": 343,
+   "conteos": {
+    "economia": 134,
+    "enfermedad": 87,
+    "muerte": 86,
+    "cosechas": 59,
+    "desastres": 81,
+    "separacion": 34,
+    "atracos": 27,
+    "vivienda": 11
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "choques",
+   "n": 47,
+   "conteos": {
+    "economia": 23,
+    "enfermedad": 10,
+    "muerte": 16,
+    "cosechas": 12,
+    "desastres": 12,
+    "separacion": null,
+    "atracos": null,
+    "vivienda": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "choques",
+   "n": 296,
+   "conteos": {
+    "economia": 111,
+    "enfermedad": 77,
+    "muerte": 70,
+    "cosechas": 47,
+    "desastres": 69,
+    "separacion": null,
+    "atracos": null,
+    "vivienda": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "cuidado",
+   "n": 331,
+   "conteos": {
+    "bajo": 219,
+    "medio": 61,
+    "alto": 51
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "cuidado",
+   "n": 46,
+   "conteos": {
+    "bajo": 30,
+    "medio": 8,
+    "alto": 8
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "cuidado",
+   "n": 285,
+   "conteos": {
+    "bajo": 189,
+    "medio": 53,
+    "alto": 43
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "economia",
+   "n": 343,
+   "conteos": {
+    "muy_buenas": 17,
+    "buenas": 145,
+    "regulares": 166,
+    "malas": 15
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "economia",
+   "n": 47,
+   "conteos": {
+    "muy_buenas": null,
+    "buenas": 16,
+    "regulares": 27,
+    "malas": null
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "economia",
+   "n": 296,
+   "conteos": {
+    "muy_buenas": null,
+    "buenas": 129,
+    "regulares": 139,
+    "malas": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "edad",
+   "n": 336,
+   "conteos": {
+    "e15": 14,
+    "e16": 115,
+    "e17": 110,
+    "e18": 66,
+    "e19": 31
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "edad",
+   "n": 46,
+   "conteos": {
+    "e15": 4,
+    "e16": 12,
+    "e17": 16,
+    "e18": 8,
+    "e19": 6
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "edad",
+   "n": 290,
+   "conteos": {
+    "e15": 10,
+    "e16": 103,
+    "e17": 94,
+    "e18": 58,
+    "e19": 25
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "escenario_estudiando_2023",
+   "n": 290,
+   "conteos": {
+    "p0_24": 37,
+    "p25_49": 60,
+    "p50_74": 138,
+    "p75_100": 55
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "escenario_estudiando_2023",
+   "n": 39,
+   "conteos": {
+    "p0_24": 3,
+    "p25_49": 6,
+    "p50_74": 18,
+    "p75_100": 12
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "escenario_estudiando_2023",
+   "n": 251,
+   "conteos": {
+    "p0_24": 34,
+    "p25_49": 54,
+    "p50_74": 120,
+    "p75_100": 43
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "escenario_nini_2023",
+   "n": 292,
+   "conteos": {
+    "p0_24": 283,
+    "p25_100": 9
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "escenario_nini_2023",
+   "n": 41,
+   "conteos": {
+    "p0_24": 41,
+    "p25_100": 0
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "escenario_nini_2023",
+   "n": 251,
+   "conteos": {
+    "p0_24": 242,
+    "p25_100": 9
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "migrar",
+   "n": 328,
+   "conteos": {
+    "no": 40,
+    "educacion": 149,
+    "trabajo": 44,
+    "seguridad": 6,
+    "otra": 89
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "migrar",
+   "n": 46,
+   "conteos": {
+    "no": 4,
+    "educacion": 23,
+    "trabajo": 10,
+    "seguridad": 0,
+    "otra": 9
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "migrar",
+   "n": 282,
+   "conteos": {
+    "no": 36,
+    "educacion": 126,
+    "trabajo": 34,
+    "seguridad": 6,
+    "otra": 80
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "orientacion",
+   "n": 337,
+   "conteos": {
+    "si": 156,
+    "no": 181
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "orientacion",
+   "n": 46,
+   "conteos": {
+    "si": 27,
+    "no": 19
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "orientacion",
+   "n": 291,
+   "conteos": {
+    "si": 129,
+    "no": 162
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "preicfes",
+   "n": 342,
+   "conteos": {
+    "si": 260,
+    "no": 82
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "preicfes",
+   "n": 47,
+   "conteos": {
+    "si": 47,
+    "no": 0
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "preicfes",
+   "n": 295,
+   "conteos": {
+    "si": 213,
+    "no": 82
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "prob_educ_sup",
+   "n": 336,
+   "conteos": {
+    "p0_49": 29,
+    "p50_79": 111,
+    "p80_99": 108,
+    "p100": 88
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "prob_educ_sup",
+   "n": 47,
+   "conteos": {
+    "p0_49": 3,
+    "p50_79": 19,
+    "p80_99": 14,
+    "p100": 11
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "prob_educ_sup",
+   "n": 289,
+   "conteos": {
+    "p0_49": 26,
+    "p50_79": 92,
+    "p80_99": 94,
+    "p100": 77
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "repitio",
+   "n": 339,
+   "conteos": {
+    "si": 145,
+    "no": 194
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "repitio",
+   "n": 46,
+   "conteos": {
+    "si": 22,
+    "no": 24
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "repitio",
+   "n": 293,
+   "conteos": {
+    "si": 123,
+    "no": 170
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "sexo",
+   "n": 340,
+   "conteos": {
+    "mujer": 192,
+    "hombre": 148,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "sexo",
+   "n": 47,
+   "conteos": {
+    "mujer": 31,
+    "hombre": 16,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "sexo",
+   "n": 293,
+   "conteos": {
+    "mujer": 161,
+    "hombre": 132,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2023,
+   "indicador": "trabaja_estudia",
+   "n": 340,
+   "conteos": {
+    "si": 179,
+    "no": 161
+   }
+  },
+  {
+   "unidad": "M-arauquita",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "trabaja_estudia",
+   "n": 47,
+   "conteos": {
+    "si": 24,
+    "no": 23
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2023,
+   "indicador": "trabaja_estudia",
+   "n": 293,
+   "conteos": {
+    "si": 155,
+    "no": 138
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 417,
+   "conteos": {
+    "salud": 101,
+    "ingenieria": 90,
+    "agricultura": 47,
+    "administracion": 38,
+    "educacion": 35,
+    "artes": 23,
+    "ciencias": 15,
+    "derecho": 15,
+    "sociales": 8,
+    "otra": 8,
+    "nose": 37
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 417,
+   "conteos": {
+    "salud": 101,
+    "ingenieria": 90,
+    "agricultura": 47,
+    "administracion": 38,
+    "educacion": 35,
+    "artes": 23,
+    "ciencias": 15,
+    "derecho": 15,
+    "sociales": 8,
+    "otra": 8,
+    "nose": 37
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 15,
+   "conteos": {
+    "salud": null,
+    "ingenieria": 6,
+    "agricultura": null,
+    "administracion": null,
+    "educacion": null,
+    "artes": null,
+    "ciencias": 0,
+    "derecho": 0,
+    "sociales": 0,
+    "otra": 0,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 15,
+   "conteos": {
+    "salud": 5,
+    "ingenieria": null,
+    "agricultura": null,
+    "administracion": 0,
+    "educacion": null,
+    "artes": 0,
+    "ciencias": 0,
+    "derecho": null,
+    "sociales": null,
+    "otra": 0,
+    "nose": 3
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 68,
+   "conteos": {
+    "salud": 17,
+    "ingenieria": 15,
+    "agricultura": 5,
+    "administracion": 5,
+    "educacion": 4,
+    "artes": 5,
+    "ciencias": 3,
+    "derecho": null,
+    "sociales": null,
+    "otra": null,
+    "nose": 7
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 89,
+   "conteos": {
+    "salud": 18,
+    "ingenieria": 22,
+    "agricultura": 7,
+    "administracion": 7,
+    "educacion": 9,
+    "artes": 4,
+    "ciencias": 3,
+    "derecho": 5,
+    "sociales": 3,
+    "otra": 0,
+    "nose": 11
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 17,
+   "conteos": {
+    "salud": 3,
+    "ingenieria": null,
+    "agricultura": null,
+    "administracion": null,
+    "educacion": null,
+    "artes": null,
+    "ciencias": 0,
+    "derecho": 0,
+    "sociales": 0,
+    "otra": null,
+    "nose": 3
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 89,
+   "conteos": {
+    "salud": 28,
+    "ingenieria": 20,
+    "agricultura": 9,
+    "administracion": 8,
+    "educacion": 12,
+    "artes": null,
+    "ciencias": null,
+    "derecho": 4,
+    "sociales": 0,
+    "otra": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 41,
+   "conteos": {
+    "salud": 3,
+    "ingenieria": 5,
+    "agricultura": 13,
+    "administracion": 4,
+    "educacion": 4,
+    "artes": 5,
+    "ciencias": null,
+    "derecho": 0,
+    "sociales": null,
+    "otra": 0,
+    "nose": 3
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 41,
+   "conteos": {
+    "salud": 14,
+    "ingenieria": 8,
+    "agricultura": null,
+    "administracion": 6,
+    "educacion": null,
+    "artes": null,
+    "ciencias": 4,
+    "derecho": 0,
+    "sociales": null,
+    "otra": 0,
+    "nose": 3
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 20,
+   "conteos": {
+    "salud": 9,
+    "ingenieria": 4,
+    "agricultura": 3,
+    "administracion": null,
+    "educacion": 0,
+    "artes": null,
+    "ciencias": 0,
+    "derecho": 0,
+    "sociales": 0,
+    "otra": null,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "area_laboral_2024",
+   "n": 22,
+   "conteos": {
+    "salud": null,
+    "ingenieria": 6,
+    "agricultura": 4,
+    "administracion": 3,
+    "educacion": null,
+    "artes": null,
+    "ciencias": 0,
+    "derecho": 0,
+    "sociales": 0,
+    "otra": null,
+    "nose": 4
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 422,
+   "conteos": {
+    "mate": 138,
+    "espanol": 106,
+    "fisica": 126,
+    "biologia": 137,
+    "sociales": 92,
+    "economia": 83,
+    "ingles": 122,
+    "informatica": 147,
+    "artes": 154,
+    "edufisica": 185
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 422,
+   "conteos": {
+    "mate": 138,
+    "espanol": 106,
+    "fisica": 126,
+    "biologia": 137,
+    "sociales": 92,
+    "economia": 83,
+    "ingles": 122,
+    "informatica": 147,
+    "artes": 154,
+    "edufisica": 185
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 14,
+   "conteos": {
+    "mate": 7,
+    "espanol": null,
+    "fisica": 5,
+    "biologia": 3,
+    "sociales": 4,
+    "economia": null,
+    "ingles": 8,
+    "informatica": 8,
+    "artes": 8,
+    "edufisica": 6
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 15,
+   "conteos": {
+    "mate": 3,
+    "espanol": 6,
+    "fisica": null,
+    "biologia": 5,
+    "sociales": 3,
+    "economia": 5,
+    "ingles": null,
+    "informatica": 4,
+    "artes": 7,
+    "edufisica": 9
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 68,
+   "conteos": {
+    "mate": 19,
+    "espanol": 20,
+    "fisica": 20,
+    "biologia": 21,
+    "sociales": 23,
+    "economia": 20,
+    "ingles": 30,
+    "informatica": 22,
+    "artes": 22,
+    "edufisica": 19
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 89,
+   "conteos": {
+    "mate": 35,
+    "espanol": 16,
+    "fisica": 32,
+    "biologia": 49,
+    "sociales": 16,
+    "economia": 14,
+    "ingles": 27,
+    "informatica": 30,
+    "artes": 23,
+    "edufisica": 41
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 17,
+   "conteos": {
+    "mate": 7,
+    "espanol": null,
+    "fisica": null,
+    "biologia": 3,
+    "sociales": null,
+    "economia": 0,
+    "ingles": 4,
+    "informatica": 9,
+    "artes": 8,
+    "edufisica": 10
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 90,
+   "conteos": {
+    "mate": 27,
+    "espanol": 26,
+    "fisica": 40,
+    "biologia": 28,
+    "sociales": 26,
+    "economia": 25,
+    "ingles": 26,
+    "informatica": 32,
+    "artes": 42,
+    "edufisica": 46
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 41,
+   "conteos": {
+    "mate": 17,
+    "espanol": 19,
+    "fisica": 8,
+    "biologia": 15,
+    "sociales": 10,
+    "economia": 6,
+    "ingles": 14,
+    "informatica": 19,
+    "artes": 11,
+    "edufisica": 18
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 41,
+   "conteos": {
+    "mate": 10,
+    "espanol": 0,
+    "fisica": 7,
+    "biologia": 6,
+    "sociales": null,
+    "economia": 4,
+    "ingles": 4,
+    "informatica": 7,
+    "artes": 12,
+    "edufisica": 11
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 20,
+   "conteos": {
+    "mate": 9,
+    "espanol": 5,
+    "fisica": 6,
+    "biologia": 4,
+    "sociales": null,
+    "economia": null,
+    "ingles": null,
+    "informatica": 13,
+    "artes": 13,
+    "edufisica": 12
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mas",
+   "n": 27,
+   "conteos": {
+    "mate": 4,
+    "espanol": 9,
+    "fisica": 3,
+    "biologia": 3,
+    "sociales": 6,
+    "economia": 5,
+    "ingles": 4,
+    "informatica": 3,
+    "artes": 8,
+    "edufisica": 13
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 420,
+   "conteos": {
+    "mate": 119,
+    "espanol": 132,
+    "fisica": 108,
+    "biologia": 133,
+    "sociales": 143,
+    "economia": 108,
+    "ingles": 134,
+    "artes": 125,
+    "edufisica": 185
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 420,
+   "conteos": {
+    "mate": 119,
+    "espanol": 132,
+    "fisica": 108,
+    "biologia": 133,
+    "sociales": 143,
+    "economia": 108,
+    "ingles": 134,
+    "artes": 125,
+    "edufisica": 185
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 13,
+   "conteos": {
+    "mate": 7,
+    "espanol": null,
+    "fisica": null,
+    "biologia": 4,
+    "sociales": null,
+    "economia": 3,
+    "ingles": 6,
+    "artes": 5,
+    "edufisica": 4
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 15,
+   "conteos": {
+    "mate": 3,
+    "espanol": 5,
+    "fisica": null,
+    "biologia": null,
+    "sociales": 3,
+    "economia": 5,
+    "ingles": null,
+    "artes": 9,
+    "edufisica": 10
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 68,
+   "conteos": {
+    "mate": 14,
+    "espanol": 30,
+    "fisica": 14,
+    "biologia": 19,
+    "sociales": 33,
+    "economia": 26,
+    "ingles": 26,
+    "artes": 19,
+    "edufisica": 25
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 89,
+   "conteos": {
+    "mate": 26,
+    "espanol": 24,
+    "fisica": 28,
+    "biologia": 43,
+    "sociales": 20,
+    "economia": 36,
+    "ingles": 40,
+    "artes": 16,
+    "edufisica": 45
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 17,
+   "conteos": {
+    "mate": 8,
+    "espanol": null,
+    "fisica": 0,
+    "biologia": 3,
+    "sociales": null,
+    "economia": null,
+    "ingles": 5,
+    "artes": 6,
+    "edufisica": 10
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 90,
+   "conteos": {
+    "mate": 25,
+    "espanol": 33,
+    "fisica": 37,
+    "biologia": 18,
+    "sociales": 37,
+    "economia": 17,
+    "ingles": 25,
+    "artes": 37,
+    "edufisica": 42
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 41,
+   "conteos": {
+    "mate": 16,
+    "espanol": 16,
+    "fisica": 11,
+    "biologia": 21,
+    "sociales": 23,
+    "economia": 8,
+    "ingles": 14,
+    "artes": 9,
+    "edufisica": 20
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 40,
+   "conteos": {
+    "mate": 11,
+    "espanol": 0,
+    "fisica": 5,
+    "biologia": 14,
+    "sociales": 14,
+    "economia": 4,
+    "ingles": null,
+    "artes": 7,
+    "edufisica": 9
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 20,
+   "conteos": {
+    "mate": 6,
+    "espanol": 7,
+    "fisica": 4,
+    "biologia": null,
+    "sociales": 4,
+    "economia": null,
+    "ingles": 6,
+    "artes": 12,
+    "edufisica": 7
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_mejor",
+   "n": 27,
+   "conteos": {
+    "mate": 3,
+    "espanol": 12,
+    "fisica": 4,
+    "biologia": 6,
+    "sociales": 5,
+    "economia": 6,
+    "ingles": 6,
+    "artes": 5,
+    "edufisica": 13
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 414,
+   "conteos": {
+    "mate": 172,
+    "espanol": 114,
+    "fisica": 164,
+    "biologia": 173,
+    "sociales": 106,
+    "economia": 113,
+    "ingles": 128,
+    "informatica": 78,
+    "artes": 49,
+    "edufisica": 53
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 414,
+   "conteos": {
+    "mate": 172,
+    "espanol": 114,
+    "fisica": 164,
+    "biologia": 173,
+    "sociales": 106,
+    "economia": 113,
+    "ingles": 128,
+    "informatica": 78,
+    "artes": 49,
+    "edufisica": 53
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 13,
+   "conteos": {
+    "mate": null,
+    "espanol": null,
+    "fisica": 4,
+    "biologia": 6,
+    "sociales": 5,
+    "economia": 8,
+    "ingles": 4,
+    "informatica": 3,
+    "artes": null,
+    "edufisica": null
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 15,
+   "conteos": {
+    "mate": 11,
+    "espanol": 4,
+    "fisica": 7,
+    "biologia": 8,
+    "sociales": 4,
+    "economia": 5,
+    "ingles": 7,
+    "informatica": 5,
+    "artes": 3,
+    "edufisica": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 68,
+   "conteos": {
+    "mate": 36,
+    "espanol": 14,
+    "fisica": 32,
+    "biologia": 34,
+    "sociales": 13,
+    "economia": 20,
+    "ingles": 14,
+    "informatica": 16,
+    "artes": 11,
+    "edufisica": 15
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 86,
+   "conteos": {
+    "mate": 32,
+    "espanol": 36,
+    "fisica": 38,
+    "biologia": 19,
+    "sociales": 25,
+    "economia": 24,
+    "ingles": 26,
+    "informatica": 12,
+    "artes": 14,
+    "edufisica": 13
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 17,
+   "conteos": {
+    "mate": null,
+    "espanol": 5,
+    "fisica": 8,
+    "biologia": 8,
+    "sociales": 9,
+    "economia": 9,
+    "ingles": 8,
+    "informatica": null,
+    "artes": 4,
+    "edufisica": 0
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 87,
+   "conteos": {
+    "mate": 47,
+    "espanol": 25,
+    "fisica": 25,
+    "biologia": 51,
+    "sociales": 17,
+    "economia": 22,
+    "ingles": 39,
+    "informatica": 21,
+    "artes": 5,
+    "edufisica": 13
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 41,
+   "conteos": {
+    "mate": 10,
+    "espanol": 10,
+    "fisica": 20,
+    "biologia": 17,
+    "sociales": 13,
+    "economia": 13,
+    "ingles": 7,
+    "informatica": 9,
+    "artes": 8,
+    "edufisica": 6
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 41,
+   "conteos": {
+    "mate": 14,
+    "espanol": 10,
+    "fisica": 7,
+    "biologia": 13,
+    "sociales": 10,
+    "economia": 5,
+    "ingles": 7,
+    "informatica": null,
+    "artes": 0,
+    "edufisica": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 19,
+   "conteos": {
+    "mate": 6,
+    "espanol": 7,
+    "fisica": 7,
+    "biologia": 9,
+    "sociales": 6,
+    "economia": 4,
+    "ingles": 9,
+    "informatica": 0,
+    "artes": null,
+    "edufisica": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_menos",
+   "n": 27,
+   "conteos": {
+    "mate": 10,
+    "espanol": null,
+    "fisica": 16,
+    "biologia": 8,
+    "sociales": 4,
+    "economia": 3,
+    "ingles": 7,
+    "informatica": 8,
+    "artes": 0,
+    "edufisica": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 408,
+   "conteos": {
+    "mate": 165,
+    "espanol": 63,
+    "fisica": 160,
+    "biologia": 146,
+    "sociales": 45,
+    "economia": 67,
+    "ingles": 111,
+    "artes": 18,
+    "edufisica": 21
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 408,
+   "conteos": {
+    "mate": 165,
+    "espanol": 63,
+    "fisica": 160,
+    "biologia": 146,
+    "sociales": 45,
+    "economia": 67,
+    "ingles": 111,
+    "artes": 18,
+    "edufisica": 21
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 12,
+   "conteos": {
+    "mate": null,
+    "espanol": null,
+    "fisica": null,
+    "biologia": 3,
+    "sociales": 7,
+    "economia": 3,
+    "ingles": 4,
+    "artes": null,
+    "edufisica": null
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 15,
+   "conteos": {
+    "mate": 9,
+    "espanol": 4,
+    "fisica": 7,
+    "biologia": 3,
+    "sociales": null,
+    "economia": 3,
+    "ingles": 7,
+    "artes": null,
+    "edufisica": 0
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 68,
+   "conteos": {
+    "mate": 36,
+    "espanol": 4,
+    "fisica": 36,
+    "biologia": 32,
+    "sociales": 9,
+    "economia": 12,
+    "ingles": 19,
+    "artes": null,
+    "edufisica": 9
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 86,
+   "conteos": {
+    "mate": 39,
+    "espanol": 21,
+    "fisica": 41,
+    "biologia": 17,
+    "sociales": 12,
+    "economia": 12,
+    "ingles": 14,
+    "artes": 3,
+    "edufisica": 4
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 17,
+   "conteos": {
+    "mate": 0,
+    "espanol": null,
+    "fisica": null,
+    "biologia": 6,
+    "sociales": 4,
+    "economia": 9,
+    "ingles": 6,
+    "artes": null,
+    "edufisica": 0
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 86,
+   "conteos": {
+    "mate": 36,
+    "espanol": 8,
+    "fisica": 14,
+    "biologia": 54,
+    "sociales": 4,
+    "economia": 12,
+    "ingles": 35,
+    "artes": 4,
+    "edufisica": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 39,
+   "conteos": {
+    "mate": null,
+    "espanol": 10,
+    "fisica": 23,
+    "biologia": 12,
+    "sociales": 5,
+    "economia": 5,
+    "ingles": 6,
+    "artes": 3,
+    "edufisica": 3
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 39,
+   "conteos": {
+    "mate": 19,
+    "espanol": 9,
+    "fisica": 6,
+    "biologia": 4,
+    "sociales": null,
+    "economia": 5,
+    "ingles": 8,
+    "artes": null,
+    "edufisica": 0
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 20,
+   "conteos": {
+    "mate": 13,
+    "espanol": 4,
+    "fisica": 9,
+    "biologia": 5,
+    "sociales": 0,
+    "economia": 3,
+    "ingles": 8,
+    "artes": null,
+    "edufisica": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "asig_peor",
+   "n": 26,
+   "conteos": {
+    "mate": 9,
+    "espanol": 0,
+    "fisica": 16,
+    "biologia": 10,
+    "sociales": 0,
+    "economia": 3,
+    "ingles": 4,
+    "artes": 0,
+    "edufisica": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 424,
+   "conteos": {
+    "credito": 117,
+    "padres": 122,
+    "trabajar": 88,
+    "prejuicios": 48,
+    "distancia": 156,
+    "familia": 84,
+    "admision": 107
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 424,
+   "conteos": {
+    "credito": 117,
+    "padres": 122,
+    "trabajar": 88,
+    "prejuicios": 48,
+    "distancia": 156,
+    "familia": 84,
+    "admision": 107
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 15,
+   "conteos": {
+    "credito": 5,
+    "padres": 6,
+    "trabajar": null,
+    "prejuicios": null,
+    "distancia": 4,
+    "familia": null,
+    "admision": 3
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 15,
+   "conteos": {
+    "credito": 4,
+    "padres": 3,
+    "trabajar": null,
+    "prejuicios": null,
+    "distancia": 8,
+    "familia": 6,
+    "admision": 4
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 68,
+   "conteos": {
+    "credito": 22,
+    "padres": 14,
+    "trabajar": 9,
+    "prejuicios": 5,
+    "distancia": 18,
+    "familia": 8,
+    "admision": 23
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 89,
+   "conteos": {
+    "credito": 24,
+    "padres": 34,
+    "trabajar": 23,
+    "prejuicios": 12,
+    "distancia": 36,
+    "familia": 14,
+    "admision": 16
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 17,
+   "conteos": {
+    "credito": 3,
+    "padres": 4,
+    "trabajar": 4,
+    "prejuicios": 0,
+    "distancia": 9,
+    "familia": null,
+    "admision": 4
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 91,
+   "conteos": {
+    "credito": 21,
+    "padres": 31,
+    "trabajar": 17,
+    "prejuicios": 11,
+    "distancia": 34,
+    "familia": 21,
+    "admision": 28
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 41,
+   "conteos": {
+    "credito": 13,
+    "padres": 9,
+    "trabajar": 15,
+    "prejuicios": 5,
+    "distancia": 17,
+    "familia": 13,
+    "admision": 12
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 41,
+   "conteos": {
+    "credito": 11,
+    "padres": 7,
+    "trabajar": 7,
+    "prejuicios": 4,
+    "distancia": 14,
+    "familia": 8,
+    "admision": 4
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 20,
+   "conteos": {
+    "credito": 3,
+    "padres": 7,
+    "trabajar": 3,
+    "prejuicios": 3,
+    "distancia": 4,
+    "familia": 4,
+    "admision": 7
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "barreras_5",
+   "n": 27,
+   "conteos": {
+    "credito": 11,
+    "padres": 7,
+    "trabajar": 6,
+    "prejuicios": 5,
+    "distancia": 12,
+    "familia": 7,
+    "admision": 6
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "choques",
+   "n": 424,
+   "conteos": {
+    "economia": 131,
+    "enfermedad": 131,
+    "muerte": 80,
+    "cosechas": 83,
+    "desastres": 48,
+    "separacion": 53,
+    "atracos": 42,
+    "vivienda": 12
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "choques",
+   "n": 424,
+   "conteos": {
+    "economia": 131,
+    "enfermedad": 131,
+    "muerte": 80,
+    "cosechas": 83,
+    "desastres": 48,
+    "separacion": 53,
+    "atracos": 42,
+    "vivienda": 12
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "choques",
+   "suprimida": true
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "choques",
+   "suprimida": true
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "choques",
+   "n": 68,
+   "conteos": {
+    "economia": 18,
+    "enfermedad": 25,
+    "muerte": 14,
+    "cosechas": 13,
+    "desastres": 6,
+    "separacion": 12,
+    "atracos": 6,
+    "vivienda": null
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "choques",
+   "n": 89,
+   "conteos": {
+    "economia": 27,
+    "enfermedad": 30,
+    "muerte": 17,
+    "cosechas": 16,
+    "desastres": 15,
+    "separacion": 13,
+    "atracos": 11,
+    "vivienda": null
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "choques",
+   "suprimida": true
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "choques",
+   "n": 91,
+   "conteos": {
+    "economia": 35,
+    "enfermedad": 30,
+    "muerte": 21,
+    "cosechas": 18,
+    "desastres": 9,
+    "separacion": 9,
+    "atracos": 16,
+    "vivienda": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "choques",
+   "n": 41,
+   "conteos": {
+    "economia": 13,
+    "enfermedad": 9,
+    "muerte": 10,
+    "cosechas": null,
+    "desastres": null,
+    "separacion": null,
+    "atracos": null,
+    "vivienda": 0
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "choques",
+   "n": 41,
+   "conteos": {
+    "economia": 13,
+    "enfermedad": 14,
+    "muerte": 6,
+    "cosechas": 13,
+    "desastres": 6,
+    "separacion": null,
+    "atracos": null,
+    "vivienda": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "choques",
+   "n": 20,
+   "conteos": {
+    "economia": null,
+    "enfermedad": 3,
+    "muerte": null,
+    "cosechas": 3,
+    "desastres": null,
+    "separacion": null,
+    "atracos": 0,
+    "vivienda": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "choques",
+   "n": 27,
+   "conteos": {
+    "economia": 7,
+    "enfermedad": 6,
+    "muerte": null,
+    "cosechas": 6,
+    "desastres": 3,
+    "separacion": 7,
+    "atracos": null,
+    "vivienda": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 422,
+   "conteos": {
+    "bajo": 303,
+    "medio": 67,
+    "alto": 52
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 422,
+   "conteos": {
+    "bajo": 303,
+    "medio": 67,
+    "alto": 52
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 15,
+   "conteos": {
+    "bajo": null,
+    "medio": null,
+    "alto": 5
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 15,
+   "conteos": {
+    "bajo": null,
+    "medio": null,
+    "alto": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 68,
+   "conteos": {
+    "bajo": 51,
+    "medio": 6,
+    "alto": 11
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 88,
+   "conteos": {
+    "bajo": 66,
+    "medio": 13,
+    "alto": 9
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 17,
+   "conteos": {
+    "bajo": 14,
+    "medio": null,
+    "alto": null
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 91,
+   "conteos": {
+    "bajo": 63,
+    "medio": 20,
+    "alto": 8
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 41,
+   "conteos": {
+    "bajo": 28,
+    "medio": 9,
+    "alto": 4
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 40,
+   "conteos": {
+    "bajo": 29,
+    "medio": 6,
+    "alto": 5
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 20,
+   "conteos": {
+    "bajo": 13,
+    "medio": null,
+    "alto": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "cuidado",
+   "n": 27,
+   "conteos": {
+    "bajo": 19,
+    "medio": 3,
+    "alto": 5
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 424,
+   "conteos": {
+    "muy_buenas": 14,
+    "buenas": 139,
+    "regulares": 214,
+    "malas": 57
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 424,
+   "conteos": {
+    "muy_buenas": 14,
+    "buenas": 139,
+    "regulares": 214,
+    "malas": 57
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 15,
+   "conteos": {
+    "muy_buenas": null,
+    "buenas": 11,
+    "regulares": null,
+    "malas": 0
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 15,
+   "conteos": {
+    "muy_buenas": null,
+    "buenas": 5,
+    "regulares": null,
+    "malas": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 68,
+   "conteos": {
+    "muy_buenas": 7,
+    "buenas": 31,
+    "regulares": 22,
+    "malas": 8
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 89,
+   "conteos": {
+    "muy_buenas": null,
+    "buenas": null,
+    "regulares": 53,
+    "malas": 18
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 17,
+   "conteos": {
+    "muy_buenas": 0,
+    "buenas": null,
+    "regulares": 12,
+    "malas": null
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 91,
+   "conteos": {
+    "muy_buenas": null,
+    "buenas": 30,
+    "regulares": 47,
+    "malas": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 41,
+   "conteos": {
+    "muy_buenas": 0,
+    "buenas": null,
+    "regulares": 24,
+    "malas": null
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 41,
+   "conteos": {
+    "muy_buenas": null,
+    "buenas": 15,
+    "regulares": 22,
+    "malas": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 20,
+   "conteos": {
+    "muy_buenas": 0,
+    "buenas": null,
+    "regulares": 10,
+    "malas": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "economia",
+   "n": 27,
+   "conteos": {
+    "muy_buenas": 0,
+    "buenas": 6,
+    "regulares": 17,
+    "malas": 4
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 420,
+   "conteos": {
+    "e15": 11,
+    "e16": 143,
+    "e17": 152,
+    "e18": 83,
+    "e19": 31
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 420,
+   "conteos": {
+    "e15": 11,
+    "e16": 143,
+    "e17": 152,
+    "e18": 83,
+    "e19": 31
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 14,
+   "conteos": {
+    "e15": null,
+    "e16": 5,
+    "e17": null,
+    "e18": null,
+    "e19": null
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 15,
+   "conteos": {
+    "e15": null,
+    "e16": 7,
+    "e17": null,
+    "e18": 4,
+    "e19": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 67,
+   "conteos": {
+    "e15": null,
+    "e16": 30,
+    "e17": 26,
+    "e18": null,
+    "e19": null
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 88,
+   "conteos": {
+    "e15": null,
+    "e16": 40,
+    "e17": 34,
+    "e18": 10,
+    "e19": null
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 17,
+   "conteos": {
+    "e15": 0,
+    "e16": 3,
+    "e17": 5,
+    "e18": 6,
+    "e19": 3
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 91,
+   "conteos": {
+    "e15": null,
+    "e16": 28,
+    "e17": 32,
+    "e18": 23,
+    "e19": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 40,
+   "conteos": {
+    "e15": 0,
+    "e16": 7,
+    "e17": 17,
+    "e18": 8,
+    "e19": 8
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 41,
+   "conteos": {
+    "e15": null,
+    "e16": 13,
+    "e17": 14,
+    "e18": 9,
+    "e19": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 20,
+   "conteos": {
+    "e15": 0,
+    "e16": 4,
+    "e17": 9,
+    "e18": 7,
+    "e19": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "edad",
+   "n": 27,
+   "conteos": {
+    "e15": null,
+    "e16": 6,
+    "e17": 10,
+    "e18": null,
+    "e19": 5
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 421,
+   "conteos": {
+    "primaria": 113,
+    "secundaria": 177,
+    "superior": 105,
+    "posgrado": 10,
+    "nose": 16
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 421,
+   "conteos": {
+    "primaria": 113,
+    "secundaria": 177,
+    "superior": 105,
+    "posgrado": 10,
+    "nose": 16
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 14,
+   "conteos": {
+    "primaria": null,
+    "secundaria": null,
+    "superior": 6,
+    "posgrado": 3,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 15,
+   "conteos": {
+    "primaria": null,
+    "secundaria": 9,
+    "superior": null,
+    "posgrado": 0,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 67,
+   "conteos": {
+    "primaria": 8,
+    "secundaria": 24,
+    "superior": 30,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 89,
+   "conteos": {
+    "primaria": 11,
+    "secundaria": 43,
+    "superior": 28,
+    "posgrado": 4,
+    "nose": 3
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 17,
+   "conteos": {
+    "primaria": 7,
+    "secundaria": 10,
+    "superior": 0,
+    "posgrado": 0,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 90,
+   "conteos": {
+    "primaria": 27,
+    "secundaria": 36,
+    "superior": 18,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 41,
+   "conteos": {
+    "primaria": 19,
+    "secundaria": 15,
+    "superior": 7,
+    "posgrado": 0,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 41,
+   "conteos": {
+    "primaria": 11,
+    "secundaria": 18,
+    "superior": 12,
+    "posgrado": 0,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 20,
+   "conteos": {
+    "primaria": 10,
+    "secundaria": null,
+    "superior": null,
+    "posgrado": 0,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_madre",
+   "n": 27,
+   "conteos": {
+    "primaria": 14,
+    "secundaria": null,
+    "superior": null,
+    "posgrado": 0,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 421,
+   "conteos": {
+    "primaria": 140,
+    "secundaria": 129,
+    "superior": 59,
+    "posgrado": 9,
+    "nose": 84
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 421,
+   "conteos": {
+    "primaria": 140,
+    "secundaria": 129,
+    "superior": 59,
+    "posgrado": 9,
+    "nose": 84
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 14,
+   "conteos": {
+    "primaria": null,
+    "secundaria": 3,
+    "superior": 4,
+    "posgrado": 3,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 15,
+   "conteos": {
+    "primaria": 10,
+    "secundaria": null,
+    "superior": 0,
+    "posgrado": 0,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 67,
+   "conteos": {
+    "primaria": 13,
+    "secundaria": 17,
+    "superior": 21,
+    "posgrado": 3,
+    "nose": 13
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 89,
+   "conteos": {
+    "primaria": 26,
+    "secundaria": 36,
+    "superior": 13,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 17,
+   "conteos": {
+    "primaria": null,
+    "secundaria": null,
+    "superior": null,
+    "posgrado": 0,
+    "nose": 6
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 90,
+   "conteos": {
+    "primaria": 25,
+    "secundaria": 28,
+    "superior": 13,
+    "posgrado": 0,
+    "nose": 24
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 41,
+   "conteos": {
+    "primaria": 17,
+    "secundaria": 14,
+    "superior": 0,
+    "posgrado": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 41,
+   "conteos": {
+    "primaria": 16,
+    "secundaria": 13,
+    "superior": 3,
+    "posgrado": 0,
+    "nose": 9
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 20,
+   "conteos": {
+    "primaria": 11,
+    "secundaria": null,
+    "superior": null,
+    "posgrado": 0,
+    "nose": 4
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "educ_padre",
+   "n": 27,
+   "conteos": {
+    "primaria": 14,
+    "secundaria": 9,
+    "superior": null,
+    "posgrado": 0,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "internet",
+   "n": 356,
+   "conteos": {
+    "no": 59,
+    "movil": 169,
+    "portatil": 87,
+    "escritorio": 41
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "internet",
+   "n": 356,
+   "conteos": {
+    "no": 59,
+    "movil": 169,
+    "portatil": 87,
+    "escritorio": 41
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "internet",
+   "suprimida": true
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "internet",
+   "n": 15,
+   "conteos": {
+    "no": null,
+    "movil": 10,
+    "portatil": null,
+    "escritorio": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "internet",
+   "n": 68,
+   "conteos": {
+    "no": null,
+    "movil": null,
+    "portatil": 30,
+    "escritorio": 21
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "internet",
+   "n": 89,
+   "conteos": {
+    "no": 22,
+    "movil": 46,
+    "portatil": 15,
+    "escritorio": 6
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "internet",
+   "n": 17,
+   "conteos": {
+    "no": null,
+    "movil": 14,
+    "portatil": 0,
+    "escritorio": null
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "internet",
+   "n": 90,
+   "conteos": {
+    "no": 23,
+    "movil": 42,
+    "portatil": 19,
+    "escritorio": 6
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "internet",
+   "n": 41,
+   "conteos": {
+    "no": 4,
+    "movil": 26,
+    "portatil": 11,
+    "escritorio": 0
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "internet",
+   "n": 20,
+   "conteos": {
+    "no": null,
+    "movil": 14,
+    "portatil": null,
+    "escritorio": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "internet",
+   "suprimida": true
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 294,
+   "conteos": {
+    "dinero": 124,
+    "familia": 58,
+    "estudio": 35,
+    "experiencia": 12,
+    "otro": 65
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 294,
+   "conteos": {
+    "dinero": 124,
+    "familia": 58,
+    "estudio": 35,
+    "experiencia": 12,
+    "otro": 65
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 10,
+   "conteos": {
+    "dinero": null,
+    "familia": null,
+    "estudio": 0,
+    "experiencia": null,
+    "otro": 3
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 12,
+   "conteos": {
+    "dinero": null,
+    "familia": 5,
+    "estudio": 3,
+    "experiencia": 0,
+    "otro": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 45,
+   "conteos": {
+    "dinero": 16,
+    "familia": 5,
+    "estudio": null,
+    "experiencia": null,
+    "otro": 19
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 62,
+   "conteos": {
+    "dinero": 30,
+    "familia": 15,
+    "estudio": null,
+    "experiencia": null,
+    "otro": 8
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 12,
+   "conteos": {
+    "dinero": 5,
+    "familia": 3,
+    "estudio": null,
+    "experiencia": null,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 67,
+   "conteos": {
+    "dinero": 21,
+    "familia": 11,
+    "estudio": 11,
+    "experiencia": 3,
+    "otro": 21
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 21,
+   "conteos": {
+    "dinero": 8,
+    "familia": 8,
+    "estudio": null,
+    "experiencia": 0,
+    "otro": null
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 32,
+   "conteos": {
+    "dinero": 22,
+    "familia": 3,
+    "estudio": null,
+    "experiencia": null,
+    "otro": 4
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 15,
+   "conteos": {
+    "dinero": 5,
+    "familia": null,
+    "estudio": 5,
+    "experiencia": 0,
+    "otro": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "motivo_trabajo",
+   "n": 18,
+   "conteos": {
+    "dinero": 11,
+    "familia": null,
+    "estudio": 0,
+    "experiencia": 0,
+    "otro": null
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 422,
+   "conteos": {
+    "posgrado": 17,
+    "profesional": 311,
+    "tecnica": 51,
+    "media": 11,
+    "nose": 32
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 422,
+   "conteos": {
+    "posgrado": 17,
+    "profesional": 311,
+    "tecnica": 51,
+    "media": 11,
+    "nose": 32
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 15,
+   "conteos": {
+    "posgrado": 0,
+    "profesional": null,
+    "tecnica": null,
+    "media": 0,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 15,
+   "conteos": {
+    "posgrado": 0,
+    "profesional": null,
+    "tecnica": null,
+    "media": 0,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 68,
+   "conteos": {
+    "posgrado": 0,
+    "profesional": 61,
+    "tecnica": null,
+    "media": null,
+    "nose": 4
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 89,
+   "conteos": {
+    "posgrado": 0,
+    "profesional": 68,
+    "tecnica": 11,
+    "media": 3,
+    "nose": 7
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 17,
+   "conteos": {
+    "posgrado": 0,
+    "profesional": 12,
+    "tecnica": null,
+    "media": 0,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 90,
+   "conteos": {
+    "posgrado": null,
+    "profesional": 69,
+    "tecnica": 13,
+    "media": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 41,
+   "conteos": {
+    "posgrado": 0,
+    "profesional": 32,
+    "tecnica": 5,
+    "media": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 40,
+   "conteos": {
+    "posgrado": 14,
+    "profesional": 17,
+    "tecnica": 6,
+    "media": null,
+    "nose": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 20,
+   "conteos": {
+    "posgrado": 0,
+    "profesional": 13,
+    "tecnica": 4,
+    "media": 0,
+    "nose": 3
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "nivel_aspira",
+   "n": 27,
+   "conteos": {
+    "posgrado": null,
+    "profesional": 12,
+    "tecnica": 6,
+    "media": null,
+    "nose": 4
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 419,
+   "conteos": {
+    "si": 191,
+    "no": 228
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 419,
+   "conteos": {
+    "si": 191,
+    "no": 228
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 15,
+   "conteos": {
+    "si": 6,
+    "no": 9
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 15,
+   "conteos": {
+    "si": 6,
+    "no": 9
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 68,
+   "conteos": {
+    "si": 36,
+    "no": 32
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 88,
+   "conteos": {
+    "si": 26,
+    "no": 62
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 16,
+   "conteos": {
+    "si": 8,
+    "no": 8
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 91,
+   "conteos": {
+    "si": 40,
+    "no": 51
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 41,
+   "conteos": {
+    "si": 24,
+    "no": 17
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 41,
+   "conteos": {
+    "si": 24,
+    "no": 17
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 20,
+   "conteos": {
+    "si": 10,
+    "no": 10
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "orientacion",
+   "n": 24,
+   "conteos": {
+    "si": 11,
+    "no": 13
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 418,
+   "conteos": {
+    "si": 353,
+    "no": 65
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 418,
+   "conteos": {
+    "si": 353,
+    "no": 65
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 15,
+   "conteos": {
+    "si": null,
+    "no": null
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 15,
+   "conteos": {
+    "si": null,
+    "no": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 67,
+   "conteos": {
+    "si": 54,
+    "no": 13
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 88,
+   "conteos": {
+    "si": 84,
+    "no": 4
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 17,
+   "conteos": {
+    "si": null,
+    "no": null
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 87,
+   "conteos": {
+    "si": 71,
+    "no": 16
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 41,
+   "conteos": {
+    "si": 23,
+    "no": 18
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 41,
+   "conteos": {
+    "si": null,
+    "no": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 20,
+   "conteos": {
+    "si": 17,
+    "no": 3
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "preicfes",
+   "n": 27,
+   "conteos": {
+    "si": 21,
+    "no": 6
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "n": 342,
+   "conteos": {
+    "p0_49": 34,
+    "p50_79": 99,
+    "p80_99": 96,
+    "p100": 113
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "n": 342,
+   "conteos": {
+    "p0_49": 34,
+    "p50_79": 99,
+    "p80_99": 96,
+    "p100": 113
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "suprimida": true
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "n": 14,
+   "conteos": {
+    "p0_49": 0,
+    "p50_79": null,
+    "p80_99": null,
+    "p100": 7
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "n": 65,
+   "conteos": {
+    "p0_49": 9,
+    "p50_79": 5,
+    "p80_99": 27,
+    "p100": 24
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "n": 82,
+   "conteos": {
+    "p0_49": 7,
+    "p50_79": 24,
+    "p80_99": 24,
+    "p100": 27
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "n": 17,
+   "conteos": {
+    "p0_49": null,
+    "p50_79": 8,
+    "p80_99": 4,
+    "p100": null
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "n": 88,
+   "conteos": {
+    "p0_49": 6,
+    "p50_79": 38,
+    "p80_99": 21,
+    "p100": 23
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "n": 41,
+   "conteos": {
+    "p0_49": 8,
+    "p50_79": 10,
+    "p80_99": 6,
+    "p100": 17
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "n": 19,
+   "conteos": {
+    "p0_49": 3,
+    "p50_79": 7,
+    "p80_99": 4,
+    "p100": 5
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "prob_educ_sup",
+   "suprimida": true
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 422,
+   "conteos": {
+    "si": 142,
+    "no": 280
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 422,
+   "conteos": {
+    "si": 142,
+    "no": 280
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 15,
+   "conteos": {
+    "si": 4,
+    "no": 11
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 15,
+   "conteos": {
+    "si": 7,
+    "no": 8
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 68,
+   "conteos": {
+    "si": 11,
+    "no": 57
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 89,
+   "conteos": {
+    "si": 25,
+    "no": 64
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 17,
+   "conteos": {
+    "si": 7,
+    "no": 10
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 90,
+   "conteos": {
+    "si": 29,
+    "no": 61
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 41,
+   "conteos": {
+    "si": 20,
+    "no": 21
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 41,
+   "conteos": {
+    "si": 15,
+    "no": 26
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 20,
+   "conteos": {
+    "si": 7,
+    "no": 13
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "repitio",
+   "n": 26,
+   "conteos": {
+    "si": 17,
+    "no": 9
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 419,
+   "conteos": {
+    "mujer": 260,
+    "hombre": 159,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 419,
+   "conteos": {
+    "mujer": 260,
+    "hombre": 159,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 14,
+   "conteos": {
+    "mujer": 5,
+    "hombre": 9,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 15,
+   "conteos": {
+    "mujer": 8,
+    "hombre": 7,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 67,
+   "conteos": {
+    "mujer": 43,
+    "hombre": 24,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 88,
+   "conteos": {
+    "mujer": 51,
+    "hombre": 37,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 17,
+   "conteos": {
+    "mujer": 10,
+    "hombre": 7,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 90,
+   "conteos": {
+    "mujer": 60,
+    "hombre": 30,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 41,
+   "conteos": {
+    "mujer": 28,
+    "hombre": 13,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 41,
+   "conteos": {
+    "mujer": 27,
+    "hombre": 14,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 19,
+   "conteos": {
+    "mujer": 11,
+    "hombre": 8,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "sexo",
+   "n": 27,
+   "conteos": {
+    "mujer": 17,
+    "hombre": 10,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 423,
+   "conteos": {
+    "si": 307,
+    "no": 116
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 423,
+   "conteos": {
+    "si": 307,
+    "no": 116
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 15,
+   "conteos": {
+    "si": null,
+    "no": null
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 15,
+   "conteos": {
+    "si": null,
+    "no": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 68,
+   "conteos": {
+    "si": 47,
+    "no": 21
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 89,
+   "conteos": {
+    "si": 77,
+    "no": 12
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 17,
+   "conteos": {
+    "si": null,
+    "no": null
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 91,
+   "conteos": {
+    "si": 66,
+    "no": 25
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 40,
+   "conteos": {
+    "si": 29,
+    "no": 11
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 41,
+   "conteos": {
+    "si": 26,
+    "no": 15
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 20,
+   "conteos": {
+    "si": 14,
+    "no": 6
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "siempre_municipio_2024",
+   "n": 27,
+   "conteos": {
+    "si": 20,
+    "no": 7
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "n": 357,
+   "conteos": {
+    "no": 33,
+    "m30": 61,
+    "m60": 96,
+    "h3": 98,
+    "mas3": 69
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "n": 357,
+   "conteos": {
+    "no": 33,
+    "m30": 61,
+    "m60": 96,
+    "h3": 98,
+    "mas3": 69
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "suprimida": true
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "n": 15,
+   "conteos": {
+    "no": null,
+    "m30": 4,
+    "m60": 4,
+    "h3": 3,
+    "mas3": null
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "n": 68,
+   "conteos": {
+    "no": null,
+    "m30": null,
+    "m60": 17,
+    "h3": 24,
+    "mas3": 24
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "n": 89,
+   "conteos": {
+    "no": 19,
+    "m30": 15,
+    "m60": 17,
+    "h3": 23,
+    "mas3": 15
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "n": 17,
+   "conteos": {
+    "no": null,
+    "m30": null,
+    "m60": 4,
+    "h3": 7,
+    "mas3": 3
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "n": 90,
+   "conteos": {
+    "no": 7,
+    "m30": 22,
+    "m60": 27,
+    "h3": 18,
+    "mas3": 16
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "n": 41,
+   "conteos": {
+    "no": null,
+    "m30": null,
+    "m60": 16,
+    "h3": 12,
+    "mas3": null
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "n": 20,
+   "conteos": {
+    "no": null,
+    "m30": 4,
+    "m60": 9,
+    "h3": 3,
+    "mas3": null
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "tiempo_internet",
+   "suprimida": true
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 424,
+   "conteos": {
+    "si": 227,
+    "no": 197
+   }
+  },
+  {
+   "unidad": "M-saravena",
+   "nivel": "municipio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 424,
+   "conteos": {
+    "si": 227,
+    "no": 197
+   }
+  },
+  {
+   "unidad": "N1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 15,
+   "conteos": {
+    "si": 9,
+    "no": 6
+   }
+  },
+  {
+   "unidad": "N2",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 15,
+   "conteos": {
+    "si": 11,
+    "no": 4
+   }
+  },
+  {
+   "unidad": "N3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 68,
+   "conteos": {
+    "si": 23,
+    "no": 45
+   }
+  },
+  {
+   "unidad": "N4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 89,
+   "conteos": {
+    "si": 51,
+    "no": 38
+   }
+  },
+  {
+   "unidad": "N5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 17,
+   "conteos": {
+    "si": 12,
+    "no": 5
+   }
+  },
+  {
+   "unidad": "S1",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 91,
+   "conteos": {
+    "si": 49,
+    "no": 42
+   }
+  },
+  {
+   "unidad": "S3",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 41,
+   "conteos": {
+    "si": 19,
+    "no": 22
+   }
+  },
+  {
+   "unidad": "S4",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 41,
+   "conteos": {
+    "si": 21,
+    "no": 20
+   }
+  },
+  {
+   "unidad": "S5",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 20,
+   "conteos": {
+    "si": 14,
+    "no": 6
+   }
+  },
+  {
+   "unidad": "S6",
+   "nivel": "colegio",
+   "anio": 2024,
+   "indicador": "trabaja_estudia",
+   "n": 27,
+   "conteos": {
+    "si": 18,
+    "no": 9
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "autoeval_mate_2026",
+   "n": 176,
+   "conteos": {
+    "bajo": 54,
+    "medio": 68,
+    "alto": 54
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "cantril_5_2026",
+   "n": 176,
+   "conteos": {
+    "bajo": 14,
+    "medio": 32,
+    "alto": 130
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "cantril_hoy_2026",
+   "n": 176,
+   "conteos": {
+    "bajo": 70,
+    "medio": 72,
+    "alto": 34
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "carrera",
+   "n": 176,
+   "conteos": {
+    "tecnica": 18,
+    "profesional": 136,
+    "ninguna_nose": 22
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "confianza_gente_2026",
+   "n": 176,
+   "conteos": {
+    "bajo": 94,
+    "medio": 62,
+    "alto": 20
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "confianza_justicia_2026",
+   "n": 176,
+   "conteos": {
+    "mucho": 19,
+    "algo": 67,
+    "poco": 67,
+    "nada": 23
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "edad",
+   "n": 169,
+   "conteos": {
+    "e15": 4,
+    "e16": 59,
+    "e17": 69,
+    "e18": 22,
+    "e19": 15
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "educ_madre",
+   "n": 175,
+   "conteos": {
+    "primaria": 73,
+    "secundaria": 88,
+    "superior": 10,
+    "posgrado": 4,
+    "nose": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "educ_padre",
+   "n": 176,
+   "conteos": {
+    "primaria": 104,
+    "secundaria": 55,
+    "superior": 9,
+    "posgrado": 0,
+    "nose": 8
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "empatia_2026",
+   "n": 176,
+   "conteos": {
+    "pt": 44,
+    "ec": 57,
+    "fs": 19,
+    "pd": 5
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "escalera_ingreso_2026",
+   "n": 176,
+   "conteos": {
+    "bajo": 115,
+    "medio": 44,
+    "alto": 17
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "estrato",
+   "n": 176,
+   "conteos": {
+    "e1": 75,
+    "e2": 39,
+    "e3": 35,
+    "no_estrat": 27
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "motivo_trabajo",
+   "n": 104,
+   "conteos": {
+    "dinero": 48,
+    "familia": 25,
+    "estudio": 26,
+    "experiencia": 0,
+    "otro": 5
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "orientacion",
+   "n": 176,
+   "conteos": {
+    "si": 98,
+    "no": 78
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "paciencia_2026",
+   "n": 176,
+   "conteos": {
+    "bajo": 13,
+    "medio": 56,
+    "alto": 107
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "preicfes",
+   "n": 176,
+   "conteos": {
+    "si": 152,
+    "no": 24
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "prob_educ_sup",
+   "n": 176,
+   "conteos": {
+    "p0_49": 23,
+    "p50_79": 52,
+    "p80_99": 47,
+    "p100": 54
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "riesgo_2026",
+   "n": 176,
+   "conteos": {
+    "bajo": 29,
+    "medio": 81,
+    "alto": 66
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "sexo",
+   "n": 175,
+   "conteos": {
+    "mujer": 105,
+    "hombre": 70,
+    "otro": 0
+   }
+  },
+  {
+   "unidad": "TOTAL",
+   "nivel": "total",
+   "anio": 2026,
+   "indicador": "trabaja_estudia",
+   "n": 176,
+   "conteos": {
+    "si": 104,
+    "no": 72
+   }
+  }
+ ]
+}
